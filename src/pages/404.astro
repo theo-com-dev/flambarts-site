@@ -3,13 +3,13 @@ import Base from '../layouts/Base.astro';
 
 const liens = [
   { href: '/', label: 'Accueil' },
-  { href: '/le-groupe', label: 'Le groupe' },
-  { href: '/prestations', label: 'Prestations' },
-  { href: '/actualites', label: 'Actualités' },
-  { href: '/contact', label: 'Contact' },
+  { href: '/le-groupe/', label: 'Le groupe' },
+  { href: '/prestations/', label: 'Prestations' },
+  { href: '/actualites/', label: 'Actualités' },
+  { href: '/contact/', label: 'Contact' },
 ];
 ---
-<Base title="Page introuvable" breadcrumb="Page introuvable" description="Cette page n'existe pas ou a été déplacée.">
+<Base noindex title="Page introuvable" breadcrumb="Page introuvable" description="Cette page n'existe pas ou a été déplacée.">
 
   <section class="page-hero">
     <div class="wrap">
