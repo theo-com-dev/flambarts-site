@@ -13,10 +13,13 @@ const heroV = '10';
 const extraits = (await getCollection('musique'))
   .map((e) => ({ titre: e.data.titre, src: e.data.fichier }))
   .sort((a, b) => a.titre.localeCompare(b.titre, 'fr'));
-// Agenda : depuis /admin. (Pour l'instant toutes les dates sont affichées, même passées.)
+// Agenda : depuis /admin. Les dates passées sont retirées à la construction du site,
+// puis masquées dans le navigateur entre deux mises en ligne (script en bas de page).
 const MOIS = ['JANV', 'FÉVR', 'MARS', 'AVR', 'MAI', 'JUIN', 'JUIL', 'AOÛT', 'SEPT', 'OCT', 'NOV', 'DÉC'];
 const JOURS = ['Dimanche', 'Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi'];
+const aujourdhui = new Date().toISOString().slice(0, 10);
 const agenda = (await getCollection('agenda'))
+  .filter((e) => e.data.date.toISOString().slice(0, 10) >= aujourdhui)
   .sort((a, b) => a.data.date.getTime() - b.data.date.getTime())
   .slice(0, 4)
   .map((e) => {
@@ -240,7 +243,7 @@ const galerie = (await getCollection('galerie'))
           </li>
         ))}
       </ul>
-      <p class="agenda-vide" hidden={agenda.length > 0}>
+      <p class="agenda-vide" data-agenda-vide hidden={agenda.length > 0}>
         Prochaines dates bientôt annoncées. En attendant, suivez-nous sur
         <a href="https://www.facebook.com/p/Les-Flambarts-61557394624239/" target="_blank" rel="noopener">Facebook</a>,
         ou <a href="/contact/">faites-nous jouer chez vous</a>.
@@ -293,6 +296,17 @@ const galerie = (await getCollection('galerie'))
   </section>
 
 </Base>
+
+<script>
+  // Masque les dates d'agenda passées entre deux mises en ligne du site.
+  const aujourdhui = new Date().toISOString().slice(0, 10);
+  document.querySelectorAll<HTMLElement>('[data-agenda] [data-date]').forEach((el) => {
+    if ((el.dataset.date ?? '') < aujourdhui) el.remove();
+  });
+  if (!document.querySelector('[data-agenda] [data-date]')) {
+    document.querySelector<HTMLElement>('[data-agenda-vide]')?.removeAttribute('hidden');
+  }
+</script>
 
 <script>
   // Vidéo du hero : respecte « animations réduites », sinon force la lecture au mieux (mobile inclus).

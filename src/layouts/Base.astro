@@ -6,7 +6,7 @@ const pageTitle = title
   ? `${title} · Les Flambarts`
   : 'Les Flambarts · Groupe de chants marins à Herbignac (44)';
 const desc = description ??
-  "Les Flambarts, 7 musiciens de chants marins d'Herbignac (44). Refrains à reprendre en chœur, pour vos restaurants, événements, fêtes et soirées caritatives en Bretagne.";
+  "Groupe de chants de marins d'Herbignac (44) : 7 musiciens et des refrains repris en chœur pour vos fêtes, restaurants et événements en Loire-Atlantique.";
 
 const nav = [
   { href: '/', label: 'Accueil', key: 'accueil' },
@@ -41,7 +41,7 @@ const musicGroupSchema = {
   image: ogImageUrl,
   email: 'lesflambarts@gmail.com',
   telephone: '+33614843588',
-  areaServed: 'Bretagne',
+  areaServed: ['Loire-Atlantique', 'Presqu’île guérandaise', 'Bretagne'],
   sameAs: [social.youtube, social.facebook],
   address: {
     '@type': 'PostalAddress',
