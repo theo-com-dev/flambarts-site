@@ -2,7 +2,7 @@ backend:
   name: github
   repo: theo-com-dev/flambarts-site
   branch: main
-  base_url: https://flambarts.vercel.app
+  base_url: https://lesflambarts.fr
   auth_endpoint: api/auth
 
 # Dossier où arrivent les photos ajoutées depuis l'interface.
