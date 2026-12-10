@@ -74,12 +74,12 @@ const galerie = (await getCollection('galerie'))
 
   <div class="rule-wave" aria-hidden="true"></div>
 
-  <!-- ============ LES FLAMBARTS EN 35 SECONDES (vidéo de présentation) ============ -->
+  <!-- ============ LES FLAMBARTS EN 45 SECONDES (vidéo de présentation) ============ -->
   <section class="pad-sm presentation has-decor" id="presentation">
     <Decor name="guitare" side="right" top="56%" size={340} rot={18} out={56} />
     <div class="wrap pres-grid">
       <div class="pres-copy">
-        <span class="kicker">En 35 secondes</span>
+        <span class="kicker">En 45 secondes</span>
         <h2 class="h-lg">Ce qu'on apporte à votre fête</h2>
         <p class="lead">
           Un groupe de chants marins qui fait chanter vos invités, de la fête de village à la soirée d'entreprise.
@@ -93,9 +93,9 @@ const galerie = (await getCollection('galerie'))
       </div>
       <figure class="pres-video">
         <video class="pres-player" muted loop playsinline webkit-playsinline preload="none"
-          poster="/presentation-poster.jpg" aria-label="Vidéo de présentation des Flambarts">
-          <source src="/presentation.webm" type="video/webm" />
-          <source src="/presentation.mp4" type="video/mp4" />
+          poster="/presentation-poster.jpg?v=2" aria-label="Vidéo de présentation des Flambarts">
+          <source src="/presentation.webm?v=2" type="video/webm" />
+          <source src="/presentation.mp4?v=2" type="video/mp4" />
         </video>
         <button class="pres-sound" type="button" aria-pressed="false">Activer le son</button>
       </figure>
