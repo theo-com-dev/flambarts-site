@@ -8,8 +8,8 @@ export default defineConfig({
   output: 'static',
   integrations: [
     sitemap({
-      // On n'indexe pas la page de remerciement.
-      filter: (page) => !page.includes('/merci'),
+      // On n'indexe pas la page de remerciement ni l'espace membres.
+      filter: (page) => !page.includes('/merci') && !page.includes('/admin'),
     }),
   ],
 });

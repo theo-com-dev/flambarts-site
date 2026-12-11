@@ -11,6 +11,10 @@ public_folder: /img/uploads
 
 locale: fr
 
+# Logo affiché sur l'écran de connexion du back-office.
+logo:
+  src: /logo-bateau.svg
+
 collections:
   - name: agenda
     label: Agenda — dates de concert
