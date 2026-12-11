@@ -7,9 +7,11 @@ const moisCourts = ['JANV', 'FÉVR', 'MARS', 'AVR', 'MAI', 'JUIN', 'JUIL', 'AOÛ
 const joursSemaine = ['Dimanche', 'Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi'];
 const moisLongs = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 
-const agenda = (await getCollection('agenda')).sort(
-  (a, b) => a.data.date.getTime() - b.data.date.getTime()
-);
+// Dates passées retirées à la construction, puis masquées dans le navigateur (script en bas de page).
+const aujourdhui = new Date().toISOString().slice(0, 10);
+const agenda = (await getCollection('agenda'))
+  .filter((e) => e.data.date.toISOString().slice(0, 10) >= aujourdhui)
+  .sort((a, b) => a.data.date.getTime() - b.data.date.getTime());
 const actus = (await getCollection('actualites')).sort(
   (a, b) => b.data.date.getTime() - a.data.date.getTime()
 );
@@ -25,7 +27,7 @@ const extrait = (t: string) => {
   return s.length > 150 ? s.slice(0, 150).trim() + '…' : s;
 };
 ---
-<Base active="actualites" title="Actualités" description="Les dernières nouvelles des Flambarts : concerts, dates à venir et coulisses.">
+<Base active="actualites" title="Concerts de chants marins et actualités" breadcrumb="Actualités" description="Les prochains concerts de chants marins des Flambarts en Loire-Atlantique, les dernières nouvelles du groupe et les coulisses.">
 
   <section class="page-hero has-decor">
     <Decor name="micro" side="right" top="86%" size={230} rot={16} out={8} />
@@ -39,14 +41,14 @@ const extrait = (t: string) => {
   </section>
 
   {agenda.length > 0 && (
-    <section class="pad-sm">
+    <section class="pad-sm" data-agenda-bloc>
       <div class="wrap">
         <h2 class="h-lg" style="margin-bottom:26px">Prochaines dates</h2>
         <div class="grid grid-3">
           {agenda.map((d) => {
             const b = dateBadge(d.data.date);
             return (
-              <div class="date card">
+              <div class="date card" data-date={d.data.date.toISOString().slice(0, 10)}>
                 <div class="date-badge"><strong>{b.j}</strong><span>{b.m}</span></div>
                 <div>
                   <div class="date-when">{d.data.heure ? `${b.jour} · ${d.data.heure}` : b.jour}</div>
@@ -87,6 +89,16 @@ const extrait = (t: string) => {
   </section>
 
 </Base>
+
+<script>
+  // Masque les dates d'agenda passées entre deux mises en ligne du site.
+  const aujourdhui = new Date().toISOString().slice(0, 10);
+  document.querySelectorAll<HTMLElement>('[data-agenda-bloc] [data-date]').forEach((el) => {
+    if ((el.dataset.date ?? '') < aujourdhui) el.remove();
+  });
+  const bloc = document.querySelector<HTMLElement>('[data-agenda-bloc]');
+  if (bloc && !bloc.querySelector('[data-date]')) bloc.remove();
+</script>
 
 <style>
   .page-hero{background:var(--creme);border-bottom:2px solid var(--encre);padding:clamp(48px,7vw,88px) 0}

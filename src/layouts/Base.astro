@@ -1,19 +1,19 @@
 ---
 import '../styles/global.css';
 
-const { title, description, active, breadcrumb, ogImage } = Astro.props;
+const { title, description, active, breadcrumb, ogImage, noindex } = Astro.props;
 const pageTitle = title
   ? `${title} · Les Flambarts`
   : 'Les Flambarts · Groupe de chants marins à Herbignac (44)';
 const desc = description ??
-  "Les Flambarts, 7 musiciens de chants marins d'Herbignac (44). Refrains à reprendre en chœur, pour vos restaurants, événements, fêtes et soirées caritatives en Bretagne.";
+  "Groupe de chants de marins d'Herbignac (44) : 7 musiciens et des refrains repris en chœur pour vos fêtes, restaurants et événements en Loire-Atlantique.";
 
 const nav = [
   { href: '/', label: 'Accueil', key: 'accueil' },
-  { href: '/le-groupe', label: 'Le groupe', key: 'groupe' },
-  { href: '/prestations', label: 'Prestations', key: 'prestations' },
-  { href: '/actualites', label: 'Actualités', key: 'actualites' },
-  { href: '/contact', label: 'Contact', key: 'contact' },
+  { href: '/le-groupe/', label: 'Le groupe', key: 'groupe' },
+  { href: '/prestations/', label: 'Prestations', key: 'prestations' },
+  { href: '/actualites/', label: 'Actualités', key: 'actualites' },
+  { href: '/contact/', label: 'Contact', key: 'contact' },
 ];
 
 // Réseaux sociaux des Flambarts.
@@ -41,7 +41,7 @@ const musicGroupSchema = {
   image: ogImageUrl,
   email: 'lesflambarts@gmail.com',
   telephone: '+33614843588',
-  areaServed: 'Bretagne',
+  areaServed: ['Loire-Atlantique', 'Presqu’île guérandaise', 'Bretagne'],
   sameAs: [social.youtube, social.facebook],
   address: {
     '@type': 'PostalAddress',
@@ -67,7 +67,9 @@ const breadcrumbSchema = showCrumb && {
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{pageTitle}</title>
   <meta name="description" content={desc} />
-  <link rel="canonical" href={canonical} />
+  {noindex
+    ? <meta name="robots" content="noindex, follow" />
+    : <link rel="canonical" href={canonical} />}
   <!-- Petit logo (onglet, résultats Google, écran d'accueil) : le rond et le bateau seulement -->
   <link rel="icon" href="/logo-bateau.svg" type="image/svg+xml" />
   <link rel="icon" href="/favicon.ico" sizes="48x48" />
@@ -159,13 +161,13 @@ const breadcrumbSchema = showCrumb && {
           <div class="ftr-links">
             <a href="tel:+33614843588">06 14 84 35 88</a>
             <a href="mailto:lesflambarts@gmail.com">lesflambarts@gmail.com</a>
-            <a href="/contact">Nous contacter</a>
+            <a href="/contact/">Nous contacter</a>
           </div>
         </div>
       </div>
       <div class="ftr-bottom">
         <span>© {new Date().getFullYear()} Les Flambarts · Herbignac</span>
-        <span><a href="/mentions-legales">Mentions légales</a> · <a href="/politique-confidentialite">Confidentialité</a></span>
+        <span><a href="/mentions-legales/">Mentions légales</a> · <a href="/politique-confidentialite/">Confidentialité</a></span>
       </div>
     </div>
   </footer>
@@ -176,7 +178,7 @@ const breadcrumbSchema = showCrumb && {
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5h3l1.5 4-2 1.3a11 11 0 0 0 5 5l1.3-2 4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 3.5 5.7 2 2 0 0 1 5.5 3.5Z"/></svg>
         Appeler
       </a>
-      <a class="s-msg" href="/contact">Nous contacter</a>
+      <a class="s-msg" href="/contact/">Nous contacter</a>
     </div>
   )}
 
