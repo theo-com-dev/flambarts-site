@@ -4,7 +4,7 @@ import sitemap from '@astrojs/sitemap';
 // https://astro.build
 export default defineConfig({
   // URL publique du site (à passer sur le vrai domaine quand il sera acheté).
-  site: 'https://flambarts.vercel.app',
+  site: 'https://lesflambarts.fr',
   output: 'static',
   integrations: [
     sitemap({
