@@ -1,0 +1,19 @@
+// Configuration Cloudflare Workers : le site statique (dist/) + la connexion GitHub du back-office.
+{
+  "name": "flambarts-site",
+  "main": "worker/index.js",
+  "compatibility_date": "2025-12-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    // Page 404 du site pour les adresses inconnues.
+    "not_found_handling": "404-page",
+    // Seules les adresses /api/* passent par le code ; le reste est servi directement.
+    "run_worker_first": ["/api/*"]
+  },
+  "vars": {
+    "SITE_URL": "https://lesflambarts.fr"
+  },
+  // Garde les variables saisies dans le tableau de bord (GITHUB_CLIENT_ID, secret…).
+  "keep_vars": true
+}
