@@ -8,8 +8,8 @@
     "binding": "ASSETS",
     // Page 404 du site pour les adresses inconnues.
     "not_found_handling": "404-page",
-    // Seules les adresses /api/* passent par le code ; le reste est servi directement.
-    "run_worker_first": ["/api/*"]
+    // Tout passe d'abord par le code (redirection www + connexion du back-office).
+    "run_worker_first": true
   },
   "vars": {
     "SITE_URL": "https://lesflambarts.fr"
