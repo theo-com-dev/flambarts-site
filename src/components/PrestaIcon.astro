@@ -1,0 +1,77 @@
+---
+// Illustrations bicolores des prestations (style affiche : trait encre + aplats).
+// Usage : <PrestaIcon name="restaurant" size={64} />
+const { name, size = 64 } = Astro.props;
+const E = '#241A12', T = '#C24E2C', O = '#EE8A3D', M = '#123A54', C = '#FBF6EC', F = '#E1483A', I = '#1C6E7E';
+---
+<svg class="pico" width={size} height={size} viewBox="0 0 64 64" fill="none" stroke={E} stroke-width="2.4"
+  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  {name === 'restaurant' && (
+    <g>
+      <path d="M8 26h22v24a3 3 0 0 1-3 3H11a3 3 0 0 1-3-3Z" fill={O} />
+      <path d="M30 31h4a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4h-4" />
+      <path d="M14 33v13M20 33v13" stroke={C} stroke-width="2" opacity=".7" />
+      <path d="M7 27c-2-5 3-9 7-7 1-4 8-4 9 0 4-2 9 1 7 7Z" fill={C} />
+      <path d="M41 10h16l-1.6 13a6.4 6.4 0 0 1-12.8 0Z" fill={F} />
+      <path d="M41.6 15h14.8" stroke={C} stroke-width="2" />
+      <path d="M49 29.4V48M43 48.5h12" />
+      <path d="M38 6l2 2M58 4l-1.5 2.5M60 12h-2.5" stroke={O} stroke-width="2" />
+    </g>
+  )}
+  {name === 'entreprise' && (
+    <g>
+      <rect x="23" y="6" width="18" height="26" rx="9" fill={M} />
+      <path d="M27 13h10M27 18h10M27 23h10" stroke={C} stroke-width="1.8" />
+      <path d="M16 24a16 16 0 0 0 32 0" />
+      <path d="M32 40v12M21 55h22" />
+      <path d="M54 20V7l5 2.5" stroke-width="2.2" /><circle cx="51" cy="20.5" r="3.4" fill={T} stroke-width="2" />
+      <path d="M8 18l3 3M6 28h4M9 37l3-2" stroke={O} stroke-width="2.2" />
+    </g>
+  )}
+  {name === 'fete' && (
+    <g>
+      <path d="M4 14Q32 46 60 14" />
+      <path d="M7.4 18.2h10l-5 13Z" fill={T} />
+      <path d="M20.3 21.6h10l-5 13Z" fill={O} />
+      <path d="M33.7 21.6h10l-5 13Z" fill={M} />
+      <path d="M46.6 18.2h10l-5 13Z" fill={T} />
+      <circle cx="32" cy="50" r="3" fill={O} />
+      <path d="M32 40v4M32 56v4M22 50h4M38 50h4M25 43l2.8 2.8M36.2 54.2l2.8 2.8M39 43l-2.8 2.8M27.8 54.2 25 57" stroke={F} stroke-width="2.2" />
+      <path d="M10 44l2 2M54 42l-2 3M50 56h3M12 56l2-1" stroke={I} stroke-width="2" />
+    </g>
+  )}
+  {name === 'caritatif' && (
+    <g>
+      <circle cx="32" cy="32" r="22" fill={C} />
+      <circle cx="32" cy="32" r="16.5" stroke={T} stroke-width="11" stroke-dasharray="12.96 12.96" stroke-dashoffset="6.48" />
+      <circle cx="32" cy="32" r="22" />
+      <circle cx="32" cy="32" r="11" fill={C} />
+      <path d="M32 39s-7-4.4-7-9.4a3.9 3.9 0 0 1 7-2.4 3.9 3.9 0 0 1 7 2.4c0 5-7 9.4-7 9.4Z" fill={F} stroke-width="2" />
+      <path d="M10 10l4 4M54 10l-4 4M10 54l4-4M54 54l-4-4" stroke={O} stroke-width="2.2" />
+    </g>
+  )}
+  {name === 'prive' && (
+    <g>
+      <path d="M28 9a4 4 0 0 1 8 0" />
+      <path d="M21 16h22l-3.5-5h-15Z" fill={M} />
+      <path d="M23 16h18l2 28H21Z" fill="#F7C873" />
+      <path d="M28.5 16v28M35.5 16v28" stroke-width="1.6" opacity=".55" />
+      <path d="M32 22c3.2 4 5.2 6.2 5.2 9.8a5.2 5.2 0 0 1-10.4 0c0-2 1-3.3 2.1-4.4.5 1.3 1.5 1.7 2.1 1.2.3-2.1-.7-3.4 1-6.6Z" fill={T} stroke-width="2" />
+      <rect x="19" y="44" width="26" height="6" rx="1.5" fill={M} />
+      <path d="M8 26h5M51 26h5M10 14l4 3M54 14l-4 3M11 40l4-2M53 40l-4-2" stroke={O} stroke-width="2.2" />
+    </g>
+  )}
+  {name === 'maritime' && (
+    <g>
+      <path d="M32 7v33" />
+      <path d="M32 7h8l-2.4 3 2.4 3h-8" fill={F} stroke-width="2" />
+      <path d="M34 13l17 25H34Z" fill={T} />
+      <path d="M30 17 15 38h15Z" fill={O} />
+      <path d="M8 41h48l-6.5 9h-35Z" fill={M} />
+      <path d="M4 56q4-3 8 0t8 0 8 0 8 0 8 0 8 0 8 0" stroke={I} stroke-width="2.4" />
+    </g>
+  )}
+</svg>
+<style>
+  .pico{display:block;flex:0 0 auto;overflow:visible}
+</style>

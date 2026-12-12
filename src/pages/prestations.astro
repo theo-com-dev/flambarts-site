@@ -2,14 +2,15 @@
 import Base from '../layouts/Base.astro';
 import Decor from '../components/Decor.astro';
 import Icon from '../components/Icon.astro';
+import PrestaIcon from '../components/PrestaIcon.astro';
 
 const prestations = [
-  { ico: 'glass', titre: 'Restaurants & bars', txt: "On passe entre les tables et on chante, sans couvrir les conversations. Vos clients restent, et ils reviennent." },
-  { ico: 'building', titre: "Événements d'entreprise", txt: "Séminaires, inaugurations, soirées clients. Un moment qui change des discours et fait chanter les équipes." },
-  { ico: 'bunting', titre: 'Fêtes locales & maritimes', txt: "Fêtes de la musique, courses à la voile, 14 juillet. Sur scène, avec le répertoire qui fait lever la foule." },
-  { ico: 'buoy', titre: 'Œuvres caritatives', txt: "Téléthon, associations, soirées solidaires. On répond présents pour les belles causes, avec la même énergie." },
-  { ico: 'lantern', titre: 'Fêtes privées', txt: "Anniversaires, départs en retraite, retrouvailles entre amis. L'ambiance qui met tout le monde d'accord." },
-  { ico: 'anchor', titre: 'Rassemblements maritimes', txt: "Fêtes du port, festivals de chants de marins, quais animés. C'est notre terrain de jeu, au plus près de l'eau." },
+  { id: 'restaurants-bars', ico: 'restaurant', type: 'restaurant', titre: 'Restaurants & bars', txt: "On passe entre les tables et on chante, sans couvrir les conversations. Vos clients restent, et ils reviennent." },
+  { id: 'evenements-entreprise', ico: 'entreprise', type: 'entreprise', titre: "Événements d'entreprise", txt: "Séminaires, inaugurations, soirées clients. Un moment qui change des discours et fait chanter les équipes." },
+  { id: 'fetes-locales', ico: 'fete', type: 'fete', titre: 'Fêtes locales & maritimes', txt: "Fêtes de la musique, courses à la voile, 14 juillet. Sur scène, avec le répertoire qui fait lever la foule." },
+  { id: 'caritatif', ico: 'caritatif', type: 'caritatif', titre: 'Œuvres caritatives', txt: "Téléthon, associations, soirées solidaires. On répond présents pour les belles causes, avec la même énergie." },
+  { id: 'fetes-privees', ico: 'prive', type: 'prive', titre: 'Fêtes privées', txt: "Anniversaires, départs en retraite, retrouvailles entre amis. L'ambiance qui met tout le monde d'accord." },
+  { id: 'rassemblements-maritimes', ico: 'maritime', type: 'fete', titre: 'Rassemblements maritimes', txt: "Fêtes du port, festivals de chants de marins, quais animés. C'est notre terrain de jeu, au plus près de l'eau." },
 ];
 const inclus = [
   ['note', 'Deux parties de 45 minutes', 'Avec un entracte de 30 minutes au milieu. On adapte selon votre soirée.'],
@@ -35,12 +36,31 @@ const inclus = [
     <div class="wrap">
       <div class="grid grid-3">
         {prestations.map((p) => (
-          <div class="card presta">
-            <div class="presta-ico"><Icon name={p.ico} /></div>
-            <h3 class="serif" style="font-size:1.3rem;margin-bottom:10px">{p.titre}</h3>
-            <p style="color:var(--encre-soft)">{p.txt}</p>
-          </div>
+          <a class="card presta" id={p.id} href={`/contact/?type=${p.type}`}>
+            <div class="presta-ico"><PrestaIcon name={p.ico} size={66} /></div>
+            <h3 class="serif">{p.titre}</h3>
+            <p>{p.txt}</p>
+            <span class="presta-go">Demander une date <span aria-hidden="true">→</span></span>
+          </a>
         ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FICHE TECHNIQUE (PDF) ============ -->
+  <section class="pad-sm fiche-sec">
+    <div class="wrap">
+      <div class="fiche-band">
+        <div class="fiche-txt">
+          <span class="kicker">Pour les organisateurs</span>
+          <h2 class="h-lg" style="margin-top:10px">La fiche technique</h2>
+          <p style="color:var(--encre-soft);max-width:48ch;margin-top:8px">
+            Formation, matériel, plan de scène et déroulé : tout est réuni dans notre fiche technique à jour.
+          </p>
+        </div>
+        <a class="btn btn-marine fiche-btn" href="/fiche-technique-les-flambarts.pdf" download>
+          <Icon name="ruler" size={22} /> Télécharger la fiche (PDF)
+        </a>
       </div>
     </div>
   </section>
@@ -69,24 +89,6 @@ const inclus = [
     </div>
   </section>
 
-  <!-- ============ FICHE TECHNIQUE (PDF) ============ -->
-  <section class="pad-sm">
-    <div class="wrap">
-      <div class="fiche-band">
-        <div class="fiche-txt">
-          <span class="kicker">Pour les organisateurs</span>
-          <h2 class="h-lg" style="margin-top:10px">La fiche technique</h2>
-          <p style="color:var(--encre-soft);max-width:48ch;margin-top:8px">
-            Formation, matériel, plan de scène et déroulé : tout est réuni dans notre fiche technique à jour.
-          </p>
-        </div>
-        <a class="btn btn-marine fiche-btn" href="/fiche-technique-les-flambarts.pdf" download>
-          <Icon name="ruler" size={22} /> Télécharger la fiche (PDF)
-        </a>
-      </div>
-    </div>
-  </section>
-
   <section class="cta-final">
     <div class="wrap center">
       <h2 class="h-lg" style="color:#fff;max-width:20ch;margin:0 auto 14px">Une question sur le groupe&nbsp;?</h2>
@@ -100,18 +102,29 @@ const inclus = [
 </Base>
 
 <style>
-  .page-hero{background:var(--creme);border-bottom:2px solid var(--encre);padding:clamp(48px,7vw,88px) 0}
+  .page-hero{background:var(--creme);border-bottom:2px solid var(--encre);padding:clamp(28px,4vw,48px) 0}
   .page-hero .kicker{margin-bottom:16px}
-  .page-hero h1{margin-bottom:18px}
-  .presta{transition:transform .16s ease,box-shadow .16s ease}
-  .presta:hover{transform:translate(-3px,-3px);box-shadow:var(--hard)}
-  .presta-ico{width:58px;height:58px;border-radius:var(--r);background:var(--sable);color:var(--terracotta);
-    border:1.5px solid var(--encre);display:flex;align-items:center;justify-content:center;margin-bottom:18px}
+  .page-hero h1{margin-bottom:12px}
+  /* cartes cliquables : toute la carte mène au formulaire, type d'événement déjà choisi */
+  .presta{display:flex;flex-direction:column;scroll-margin-top:96px;transition:transform .16s ease,box-shadow .16s ease}
+  .presta:hover,.presta:focus-visible{transform:translate(-3px,-3px);box-shadow:var(--hard)}
+  .presta:focus-visible{outline:3px solid var(--terracotta);outline-offset:3px}
+  .presta:target{box-shadow:var(--hard);border-color:var(--terracotta)}
+  .presta h3{font-size:1.3rem;margin-bottom:10px}
+  .presta p{color:var(--encre-soft);flex:1 1 auto}
+  .presta-ico{width:84px;height:84px;border-radius:50%;background:var(--sable);
+    border:2px solid var(--encre);box-shadow:var(--hard-sm);display:flex;align-items:center;justify-content:center;
+    margin-bottom:20px;transition:transform .25s ease}
+  .presta:hover .presta-ico{transform:rotate(-8deg) scale(1.05)}
+  .presta-go{margin-top:18px;font-weight:800;font-size:.92rem;color:var(--terracotta);display:inline-flex;gap:6px;align-items:center}
+  .presta-go span{transition:transform .16s ease}
+  .presta:hover .presta-go span{transform:translateX(4px)}
   .practique{background:var(--creme-2)}
   .prat{display:flex;gap:16px;background:var(--creme);border:2px solid var(--encre);border-radius:var(--r);padding:24px}
   .prat-ico{flex:0 0 auto;color:var(--terracotta)}
   .prat-t{font-size:1.18rem}
   .note-band{text-align:center;margin-top:30px;color:var(--encre-soft);font-size:.92rem;font-style:italic;max-width:70ch;margin-left:auto;margin-right:auto}
+  .fiche-sec{padding-top:0}
   .fiche-band{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;
     background:var(--marine);color:#eaf1f4;border:2px solid var(--encre);border-radius:var(--r);padding:30px 34px;box-shadow:var(--hard-sm)}
   .fiche-band .kicker{color:var(--orange)}

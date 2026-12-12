@@ -3,23 +3,6 @@ import Base from '../layouts/Base.astro';
 import Decor from '../components/Decor.astro';
 import Icon from '../components/Icon.astro';
 
-const faq = [
-  { q: 'Combien de musiciens êtes-vous ?', r: 'Nous sommes sept musiciens : guitare, deux accordéons, basse, cajon et deux voix.' },
-  { q: 'Faut-il prévoir une sonorisation ?', r: 'Non. Nous sommes autonomes en son et matériel : une simple prise secteur suffit.' },
-  { q: 'Où vous déplacez-vous ?', r: "Nous sommes basés à Herbignac (44) et jouons sur la presqu'île guérandaise, en Bretagne et aux alentours." },
-  { q: 'Pour quels événements jouez-vous ?', r: "Restaurants et bars, fêtes locales et maritimes, événements d'entreprise, soirées caritatives et fêtes privées." },
-  { q: 'Combien de temps dure une prestation ?', r: "En général deux parties d'environ 45 minutes avec un entracte, à adapter selon votre événement." },
-  { q: 'Comment réserver une date ?', r: 'Écrivez-nous via le formulaire ci-dessus ou appelez le 06 14 84 35 88 : on répond sous 48 h.' },
-];
-const faqSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: faq.map((f) => ({
-    '@type': 'Question',
-    name: f.q,
-    acceptedAnswer: { '@type': 'Answer', text: f.r },
-  })),
-};
 ---
 <Base active="contact" title="Réserver un groupe de chants marins" breadcrumb="Contact" description="Une question sur le groupe, envie de nous programmer ou juste de nous dire bonjour ? Écrivez aux Flambarts.">
 
@@ -56,13 +39,13 @@ const faqSchema = {
           <div class="row">
             <label>Téléphone<input type="tel" name="telephone" /></label>
             <label>Type d'événement
-              <select name="type">
-                <option>Restaurant / bar</option>
-                <option>Événement d'entreprise</option>
-                <option>Fête locale / maritime</option>
-                <option>Caritatif</option>
-                <option>Fête privée</option>
-                <option>Autre</option>
+              <select name="type" id="type-evenement">
+                <option data-type="restaurant">Restaurant / bar</option>
+                <option data-type="entreprise">Événement d'entreprise</option>
+                <option data-type="fete">Fête locale / maritime</option>
+                <option data-type="caritatif">Caritatif</option>
+                <option data-type="prive">Fête privée</option>
+                <option data-type="autre">Autre</option>
               </select>
             </label>
           </div>
@@ -105,22 +88,20 @@ const faqSchema = {
   </section>
 
   <section class="pad-sm faq-sec">
-    <div class="wrap">
-      <h2 class="h-lg" style="margin-bottom:24px">Questions fréquentes</h2>
-      <div class="faq-list">
-        {faq.map((f) => (
-          <details class="faq-item">
-            <summary>{f.q}</summary>
-            <p>{f.r}</p>
-          </details>
-        ))}
-      </div>
+    <div class="wrap faq-link">
+      <p>Combien de musiciens, quel matériel, quelle durée&nbsp;? Les réponses sont dans nos <a href="/#faq">questions fréquentes</a>.</p>
     </div>
   </section>
 
-  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
-
 </Base>
+
+<script>
+  // Arrivée depuis une carte « Prestations » (/contact/?type=…) : le type d'événement est déjà choisi.
+  const t = new URLSearchParams(location.search).get('type');
+  const opt = t && document.querySelector<HTMLOptionElement>(`#type-evenement option[data-type="${CSS.escape(t)}"]`);
+  if (opt) opt.selected = true;
+</script>
+
 
 <style>
   .page-hero{background:var(--creme);border-bottom:2px solid var(--encre);padding:clamp(48px,7vw,88px) 0}
@@ -144,11 +125,6 @@ const faqSchema = {
   .contact-line small{color:var(--encre-soft)}
   .side-note{background:var(--marine);color:#eaf1f4}
   .faq-sec{background:var(--creme-2)}
-  .faq-list{max-width:760px}
-  .faq-item{background:var(--creme);border:2px solid var(--encre);border-radius:var(--r);margin-bottom:12px;padding:0 18px}
-  .faq-item summary{cursor:pointer;font-weight:700;font-size:1.05rem;padding:16px 0;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
-  .faq-item summary::-webkit-details-marker{display:none}
-  .faq-item summary::after{content:"+";color:var(--terracotta);font-size:1.4rem;font-weight:400;flex:0 0 auto}
-  .faq-item[open] summary::after{content:"−"}
-  .faq-item p{color:var(--encre-soft);padding:0 0 16px;margin:0;line-height:1.6}
+  .faq-link p{font-size:1.05rem;color:var(--encre-soft)}
+  .faq-link a{color:var(--terracotta);font-weight:700;text-decoration:underline}
 </style>

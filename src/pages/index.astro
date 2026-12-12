@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Decor from '../components/Decor.astro';
 import Icon from '../components/Icon.astro';
+import PrestaIcon from '../components/PrestaIcon.astro';
 import { getCollection } from 'astro:content';
 
 
@@ -32,10 +33,31 @@ const agenda = (await getCollection('agenda'))
     };
   });
 const prestations = [
-  { n: '01', ico: 'glass', titre: 'Restaurants & bars', txt: "On passe entre les tables et on chante, sans couvrir les conversations. Vos clients restent, et ils reviennent." },
-  { n: '02', ico: 'building', titre: "Événements d'entreprise", txt: "Séminaires, inaugurations, soirées clients. Un moment qui change des discours et fait chanter les équipes." },
-  { n: '03', ico: 'bunting', titre: 'Fêtes locales & maritimes', txt: "Fêtes de la musique, courses à la voile, 14 juillet. Sur scène, avec le répertoire qui fait lever la foule." },
+  { id: 'restaurants-bars', ico: 'restaurant', titre: 'Restaurants & bars', txt: "On passe entre les tables et on chante, sans couvrir les conversations." },
+  { id: 'evenements-entreprise', ico: 'entreprise', titre: "Événements d'entreprise", txt: "Séminaires, inaugurations, soirées clients : un moment qui change des discours." },
+  { id: 'fetes-locales', ico: 'fete', titre: 'Fêtes locales & maritimes', txt: "Fêtes de la musique, fêtes du port, 14 juillet : le répertoire qui fait lever la foule." },
 ];
+// Questions fréquentes (aussi décrites pour Google et les assistants IA via le schéma FAQPage plus bas).
+// « r » peut contenir des liens HTML ; « txt » est la version texte pour le schéma.
+const faq = [
+  { q: 'Combien de musiciens êtes-vous ?', r: 'Nous sommes sept musiciens : guitare, deux accordéons, basse, cajon et deux voix. <a href="/le-groupe/">Découvrir le groupe</a>.' },
+  { q: 'Quel répertoire jouez-vous ?', r: "Les grands chants de marins que tout le monde connaît, de « Santiano » à « Nous irons à Valparaiso », et des refrains à reprendre en chœur." },
+  { q: 'Pour quels événements jouez-vous ?', r: "Restaurants et bars, fêtes locales et maritimes, événements d'entreprise, soirées caritatives et fêtes privées. <a href=\"/prestations/\">Voir nos prestations</a>." },
+  { q: 'Où vous déplacez-vous ?', r: "Nous sommes basés à Herbignac (44) et jouons sur la presqu'île guérandaise, en Loire-Atlantique, en Bretagne et aux alentours." },
+  { q: 'Faut-il prévoir une sonorisation ?', r: 'Non. Nous sommes autonomes en son et matériel : une simple prise secteur suffit. Tout est détaillé dans notre <a href="/fiche-technique-les-flambarts.pdf">fiche technique (PDF)</a>.' },
+  { q: "De quel espace avez-vous besoin ?", r: "Environ six mètres sur trois pour installer les sept musiciens. En déambulation, entre les tables ou sur un quai, on se passe de scène." },
+  { q: 'Combien de temps dure une prestation ?', r: "En général deux parties d'environ 45 minutes avec un entracte, à adapter selon votre événement. On arrive une heure à une heure trente avant pour s'installer." },
+  { q: 'Comment réserver une date ?', r: 'Écrivez-nous via la <a href="/contact/">page contact</a> ou appelez le <a href="tel:+33614843588">06 14 84 35 88</a> : on répond sous 48 h.' },
+];
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.r.replace(/<[^>]+>/g, '') },
+  })),
+};
 // Galerie — éditable depuis /admin (collection « galerie »).
 const galerie = (await getCollection('galerie'))
   .sort((a, b) => a.id.localeCompare(b.id))
@@ -68,7 +90,6 @@ const galerie = (await getCollection('galerie'))
           <a class="btn btn-primary" href="/contact/">Faire jouer les Flambarts</a>
           <a class="btn btn-ghost" href="#extraits">▶ Nous écouter</a>
         </div>
-        <p class="hero-proof">Déjà sur scène au <strong>Festival Voix Marines</strong></p>
       </div>
     </div>
 
@@ -102,6 +123,27 @@ const galerie = (await getCollection('galerie'))
         </video>
         <button class="pres-sound" type="button" aria-pressed="false">Activer le son</button>
       </figure>
+    </div>
+  </section>
+
+  <!-- ============ EXTRAITS AUDIO (bandeau compact) ============ -->
+  <section class="pad-sm musique" id="extraits">
+    <div class="wrap musique-in">
+      <div class="musique-head">
+        <span class="kicker">À écouter</span>
+        <h2 class="h-lg">Notre musique</h2>
+        <p>Quelques morceaux à écouter tout de suite. Montez le son&nbsp;! D'autres arrivent au fil du temps.</p>
+      </div>
+      {extraits.length > 0 && (
+        <div class="musique-tracks">
+          {extraits.map((e) => (
+            <div class="track">
+              <div class="track-t serif">{e.titre}</div>
+              <audio controls preload="none" src={e.src}></audio>
+            </div>
+          ))}
+        </div>
+      )}
     </div>
   </section>
 
@@ -172,28 +214,24 @@ const galerie = (await getCollection('galerie'))
     <button class="lb-next" type="button" aria-label="Photo suivante">›</button>
   </div>
 
-  <!-- ============ EXTRAITS AUDIO ============ -->
-  <section class="pad has-decor" id="extraits">
-    <Decor name="micro" side="left" top="50%" size={280} rot={16} out={52} />
+  <!-- ============ PRESTATIONS (cartes compactes) ============ -->
+  <section class="pad-sm prestations">
     <div class="wrap">
-      <div class="section-head center">
-        <span class="kicker">À écouter</span>
-        <h2 class="h-lg">Notre musique</h2>
-        <p class="lead" style="margin:12px auto 0">
-          Quelques morceaux à écouter tout de suite. Montez le son.
-        </p>
+      <div class="head-row">
+        <div><span class="kicker">Nos prestations</span><h2 class="h-lg" style="margin-top:12px">Ce qu'on fait</h2></div>
+        <a class="btn btn-ghost" href="/prestations/">Toutes les prestations →</a>
       </div>
-      {extraits.length > 0 && (
-        <div class="grid grid-2">
-          {extraits.map((e) => (
-            <div class="track">
-              <div class="track-t serif">{e.titre}</div>
-              <audio controls preload="none" src={e.src}></audio>
-            </div>
-          ))}
-        </div>
-      )}
-      <p class="note">D'autres morceaux seront ajoutés au fil du temps.</p>
+      <div class="presta-cards">
+        {prestations.map((p) => (
+          <a class="presta-card" href={`/prestations/#${p.id}`}>
+            <span class="presta-ico"><PrestaIcon name={p.ico} size={56} /></span>
+            <span class="presta-body">
+              <h3 class="serif">{p.titre}</h3>
+              <p>{p.txt}</p>
+            </span>
+          </a>
+        ))}
+      </div>
     </div>
   </section>
 
@@ -251,32 +289,6 @@ const galerie = (await getCollection('galerie'))
     </div>
   </section>
 
-  <!-- ============ PRESTATIONS ============ -->
-  <section class="pad prestations has-decor">
-    <Decor name="accordeon" side="left" top="50%" size={400} rot={-10} out={66} />
-    <div class="wrap">
-      <div class="section-head">
-        <span class="kicker">Nos prestations</span>
-        <h2 class="h-xl" style="margin-top:14px">Ce qu'on fait</h2>
-      </div>
-      <ol class="presta-list">
-        {prestations.map((p) => (
-          <li class="presta-row">
-            <span class="presta-n serif" aria-hidden="true">{p.n}</span>
-            <div class="presta-ico"><Icon name={p.ico} /></div>
-            <div class="presta-body">
-              <h3 class="serif">{p.titre}</h3>
-              <p>{p.txt}</p>
-            </div>
-          </li>
-        ))}
-      </ol>
-      <div style="margin-top:38px">
-        <a class="btn btn-marine" href="/prestations/">Voir toutes les prestations →</a>
-      </div>
-    </div>
-  </section>
-
   <div class="rule-wave" aria-hidden="true"></div>
 
   <!-- ============ CTA FINAL ============ -->
@@ -294,6 +306,27 @@ const galerie = (await getCollection('galerie'))
       </div>
     </div>
   </section>
+
+  <!-- ============ QUESTIONS FRÉQUENTES ============ -->
+  <section class="pad-sm faq-sec" id="faq">
+    <div class="wrap faq-in">
+      <div class="faq-head">
+        <span class="kicker">Questions fréquentes</span>
+        <h2 class="h-lg" style="margin-top:12px">Avant de nous faire jouer</h2>
+        <p>Une autre question&nbsp;? <a href="/contact/">Écrivez-nous</a>, on répond sous 48&nbsp;h.</p>
+      </div>
+      <div class="faq-list">
+        {faq.map((f) => (
+          <details class="faq-item">
+            <summary>{f.q}</summary>
+            <p set:html={f.r} />
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
 
 </Base>
 
@@ -568,8 +601,6 @@ const galerie = (await getCollection('galerie'))
   .hero-copy h1{margin:14px 0 20px}
   .amp{color:var(--terracotta);font-style:italic}
   .hero-copy .lead{margin-bottom:28px}
-  .hero-proof{margin-top:18px;font-size:.92rem;color:var(--encre-soft)}
-  .hero-proof strong{color:var(--encre)}
   .chip{background:var(--creme);border:1.5px solid var(--encre);border-radius:var(--r-xs);padding:6px 13px;font-size:.83rem;font-weight:700}
   .hero-cta{display:flex;gap:12px;flex-wrap:wrap}
   .hero-badge{position:absolute;z-index:2;bottom:26px;right:26px;background:var(--marine);color:#fff;border:2px solid var(--encre);border-radius:var(--r);padding:13px 20px;display:flex;align-items:center;gap:12px;box-shadow:var(--hard-sm)}
@@ -657,12 +688,20 @@ const galerie = (await getCollection('galerie'))
     .hero-badge{bottom:16px;right:50%;transform:translateX(50%)}
   }
 
-  /* TRACKS */
-  .track{background:var(--creme);border:2px solid var(--encre);border-radius:var(--r);padding:20px 22px}
-  .track-t{font-size:1.25rem;font-weight:600;margin-bottom:14px}
-  .track audio{width:100%;height:44px}
-  .note{text-align:center;margin-top:26px;color:var(--encre-soft);font-size:.92rem;
-    display:block;font-style:italic}
+  /* MUSIQUE — bandeau compact : titre à gauche, morceaux à droite */
+  .musique{background:var(--sable);border-top:2px solid var(--encre);border-bottom:2px solid var(--encre)}
+  .musique-in{display:grid;grid-template-columns:.8fr 1.2fr;gap:36px;align-items:center}
+  .musique-head h2{margin:10px 0 8px}
+  .musique-head p{color:var(--encre-soft)}
+  .musique-tracks{display:grid;gap:12px}
+  .track{background:var(--creme);border:2px solid var(--encre);border-radius:var(--r);padding:12px 16px;
+    display:grid;grid-template-columns:minmax(110px,auto) 1fr;gap:14px;align-items:center;box-shadow:var(--hard-sm)}
+  .track-t{font-size:1.15rem;font-weight:600}
+  .track audio{width:100%;height:40px}
+  @media(max-width:840px){
+    .musique-in{grid-template-columns:1fr;gap:20px}
+    .track{grid-template-columns:1fr;gap:8px}
+  }
 
   /* CONCEPT */
   .concept{background:var(--marine);color:#eaf1f4}
@@ -696,21 +735,33 @@ const galerie = (await getCollection('galerie'))
     .date-info{order:3;width:100%}
   }
 
-  /* PRESTATIONS — sommaire éditorial numéroté */
+  /* PRESTATIONS — trois cartes compactes, chacune mène à sa prestation détaillée */
   .prestations{background:var(--creme-2)}
-  .presta-list{list-style:none}
-  .presta-row{display:grid;grid-template-columns:auto 58px 1fr;gap:22px;align-items:start;
-    padding:26px 0;border-top:2px solid var(--encre)}
-  .presta-row:last-child{border-bottom:2px solid var(--encre)}
-  .presta-n{font-weight:900;font-size:1.5rem;color:var(--terracotta);line-height:1;padding-top:6px}
-  .presta-ico{width:58px;height:58px;border-radius:var(--r);background:var(--sable);color:var(--terracotta);
-    border:1.5px solid var(--encre);display:flex;align-items:center;justify-content:center}
-  .presta-body h3{font-size:1.5rem;margin-bottom:8px}
-  .presta-body p{color:var(--encre-soft);max-width:60ch}
-  @media(max-width:640px){
-    .presta-row{grid-template-columns:auto 1fr;gap:14px 16px}
-    .presta-ico{display:none}
-  }
+  .presta-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .presta-card{display:flex;gap:16px;align-items:flex-start;background:var(--creme);border:2px solid var(--encre);
+    border-radius:var(--r);padding:20px;transition:transform .16s ease,box-shadow .16s ease}
+  .presta-card:hover,.presta-card:focus-visible{transform:translate(-3px,-3px);box-shadow:var(--hard)}
+  .presta-card:focus-visible{outline:3px solid var(--terracotta);outline-offset:3px}
+  .presta-ico{flex:0 0 auto;width:70px;height:70px;border-radius:50%;background:var(--sable);border:2px solid var(--encre);
+    display:flex;align-items:center;justify-content:center;transition:transform .25s ease}
+  .presta-card:hover .presta-ico{transform:rotate(-8deg) scale(1.05)}
+  .presta-body h3{font-size:1.2rem;margin-bottom:6px}
+  .presta-body p{color:var(--encre-soft);font-size:.95rem;line-height:1.5}
+  @media(max-width:900px){.presta-cards{grid-template-columns:1fr}}
+
+  /* FAQ */
+  .faq-sec{background:var(--creme-2);border-top:2px solid var(--encre)}
+  .faq-in{display:grid;grid-template-columns:.7fr 1.3fr;gap:40px;align-items:start}
+  .faq-head p{color:var(--encre-soft);margin-top:10px}
+  .faq-head a,.faq-item a{color:var(--terracotta);font-weight:700;text-decoration:underline}
+  .faq-item{background:var(--creme);border:2px solid var(--encre);border-radius:var(--r);margin-bottom:10px;padding:0 18px}
+  .faq-item summary{cursor:pointer;font-weight:700;font-size:1.05rem;padding:14px 0;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
+  .faq-item summary::-webkit-details-marker{display:none}
+  .faq-item summary::after{content:"+";color:var(--terracotta);font-size:1.4rem;font-weight:400;flex:0 0 auto}
+  .faq-item[open] summary::after{content:"−"}
+  .faq-item summary:focus-visible{outline:3px solid var(--terracotta);outline-offset:2px}
+  .faq-item p{color:var(--encre-soft);padding:0 0 16px;margin:0;line-height:1.6}
+  @media(max-width:840px){.faq-in{grid-template-columns:1fr;gap:20px}}
 
   /* CTA FINAL */
   .cta-final{background:var(--terracotta);border-top:3px solid var(--encre);padding:clamp(56px,8vw,96px) 0}
