@@ -782,7 +782,7 @@ const galerie = (await getCollection('galerie'))
           mask:var(--vague) top left/160px 28px repeat-x, linear-gradient(#000 0 0) center/100% calc(100% - 54px) no-repeat, var(--vague-b) bottom left/160px 28px repeat-x;
   margin:-14px 0}
 /* Bandeau final : une affiche posée sur une carte marine, qui tangue très doucement comme un bateau */
-.cta-final{background:var(--creme) url(/img/carte-marine.svg) center/1400px auto no-repeat;border-top:0}
+.cta-final{background:var(--creme) url(/img/carte-marine.svg) center/1400px auto no-repeat;border-top:0;overflow:clip}
 .cta-final > .wrap{max-width:860px;background:var(--terracotta);border:2px solid var(--encre);
   border-radius:var(--r);box-shadow:8px 8px 0 var(--encre);padding:clamp(36px,5vw,58px) clamp(22px,4vw,48px);
   transform:rotate(-3deg);animation:affiche-tangue 6s ease-in-out infinite}
