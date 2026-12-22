@@ -8,7 +8,7 @@ import { getCollection } from 'astro:content';
 
 // Version de la vidéo du hero : à augmenter à chaque nouvelle vidéo pour que les navigateurs
 // ne gardent pas l'ancienne en mémoire.
-const heroV = '10';
+const heroV = '13';
 
 // Morceaux à écouter — éditables depuis /admin (collection « musique »).
 const extraits = (await getCollection('musique'))
@@ -33,7 +33,7 @@ const agenda = (await getCollection('agenda'))
     };
   });
 const prestations = [
-  { id: 'restaurants-bars', ico: 'restaurant', titre: 'Restaurants & bars', txt: "On passe entre les tables et on chante, sans couvrir les conversations." },
+  { id: 'bars', ico: 'bar', titre: 'Bars', txt: "On s'installe chez vous et on chante, avec des refrains que vos clients reprennent." },
   { id: 'evenements-entreprise', ico: 'entreprise', titre: "Événements d'entreprise", txt: "Séminaires, inaugurations, soirées clients : un moment qui change des discours." },
   { id: 'fetes-locales', ico: 'fete', titre: 'Fêtes locales & maritimes', txt: "Fêtes de la musique, fêtes du port, 14 juillet : le répertoire qui fait lever la foule." },
 ];
@@ -41,11 +41,11 @@ const prestations = [
 // « r » peut contenir des liens HTML ; « txt » est la version texte pour le schéma.
 const faq = [
   { q: 'Combien de musiciens êtes-vous ?', r: 'Nous sommes sept musiciens : guitare, deux accordéons, basse, cajon et deux voix. <a href="/le-groupe/">Découvrir le groupe</a>.' },
-  { q: 'Quel répertoire jouez-vous ?', r: "Les grands chants de marins que tout le monde connaît, de « Santiano » à « Nous irons à Valparaiso », et des refrains à reprendre en chœur." },
-  { q: 'Pour quels événements jouez-vous ?', r: "Restaurants et bars, fêtes locales et maritimes, événements d'entreprise, soirées caritatives et fêtes privées. <a href=\"/prestations/\">Voir nos prestations</a>." },
-  { q: 'Où vous déplacez-vous ?', r: "Nous sommes basés à Herbignac (44) et jouons sur la presqu'île guérandaise, en Loire-Atlantique, en Bretagne et aux alentours." },
+  { q: 'Quel répertoire jouez-vous ?', r: "Des chants de marins comme « Santiano » ou « Tous les marins sont des chanteurs », et des reprises d'Hugues Aufray, Michel Tonnerre, Bernard Lavilliers ou François Morel. Des refrains à reprendre en chœur." },
+  { q: 'Pour quels événements jouez-vous ?', r: "Bars, fêtes locales et maritimes, événements d'entreprise, concerts caritatifs et fêtes privées. On nous a vus au Pardon de La Baule, à la Transquadra de La Turballe, à la fête Les Mytilus de Tréhiguier, à la fête du printemps de Pénestin, à la fête du Parc naturel régional de Brière, à l'assemblée générale du Crédit Mutuel, sur des fêtes de la musique et des vide-greniers. <a href=\"/prestations/\">Voir nos prestations</a>." },
+  { q: 'Où vous déplacez-vous ?', r: "Nous sommes basés à Herbignac (44) et jouons à Guérande, La Baule, La Turballe, Pénestin, dans toute la presqu'île guérandaise et ses environs. Notre périmètre n'a pas de limite : dites-nous où vous êtes." },
   { q: 'Faut-il prévoir une sonorisation ?', r: 'Non. Nous sommes autonomes en son et matériel : une simple prise secteur suffit. Tout est détaillé dans notre <a href="/fiche-technique-les-flambarts.pdf">fiche technique (PDF)</a>.' },
-  { q: "De quel espace avez-vous besoin ?", r: "Environ six mètres sur trois pour installer les sept musiciens. En déambulation, entre les tables ou sur un quai, on se passe de scène." },
+  { q: "De quel espace avez-vous besoin ?", r: "Environ six mètres sur trois pour installer les sept musiciens. En déambulation ou sur un quai, on se passe de scène." },
   { q: 'Combien de temps dure une prestation ?', r: "En général deux parties d'environ 45 minutes avec un entracte, à adapter selon votre événement. On arrive une heure à une heure trente avant pour s'installer." },
   { q: 'Comment réserver une date ?', r: 'Écrivez-nous via la <a href="/contact/">page contact</a> ou appelez le <a href="tel:+33614843588">06 14 84 35 88</a> : on répond sous 48 h.' },
 ];
@@ -76,6 +76,10 @@ const galerie = (await getCollection('galerie'))
         <source src={`/hero-mobile.webm?v=${heroV}`} type="video/webm" />
         <source src={`/hero-mobile.mp4?v=${heroV}`} type="video/mp4" />
       </video>
+      <script is:inline define:vars={{ heroV }}>
+        // Affiche verticale sur téléphone, pour que l'image d'attente ait le même cadrage que la vidéo
+        if (matchMedia('(max-width: 860px)').matches) document.querySelector('.hero-video').poster = `/hero-mobile-poster.jpg?v=${heroV}`;
+      </script>
     </div>
 
     <div class="wrap hero-in">
@@ -83,8 +87,8 @@ const galerie = (await getCollection('galerie'))
         <span class="kicker">7 musiciens · Herbignac, presqu'île guérandaise (44)</span>
         <h1 class="h-display">Chants marins pour vos fêtes <span class="amp">&amp;</span> événements</h1>
         <p class="lead">
-          Fêtes de village, festivals, restaurants, soirées d'entreprise : on reprend les grands chants
-          de marins, de « Santiano » à « Nous irons à Valparaiso », et toute la salle finit par chanter avec nous.
+          De « Santiano » à « Tous les marins sont des chanteurs », on reprend Hugues Aufray, Michel Tonnerre,
+          Bernard Lavilliers, François Morel… et toute la salle finit par chanter avec nous.
         </p>
         <div class="hero-cta">
           <a class="btn btn-primary" href="/contact/">Faire jouer les Flambarts</a>
@@ -110,16 +114,16 @@ const galerie = (await getCollection('galerie'))
         </p>
         <ul class="pres-list">
           <li><span aria-hidden="true">1</span>Concerts de chants marins</li>
-          <li><span aria-hidden="true">2</span>Animations déambulatoires</li>
+          <li><span aria-hidden="true">2</span>Animations de fêtes et de repas</li>
           <li><span aria-hidden="true">3</span>Chants à reprendre en chœur</li>
         </ul>
         <a class="btn btn-primary" href="/contact/">Nous contacter</a>
       </div>
       <figure class="pres-video">
         <video class="pres-player" muted loop playsinline webkit-playsinline preload="none"
-          poster="/presentation-poster.jpg?v=2" aria-label="Vidéo de présentation des Flambarts">
-          <source src="/presentation.webm?v=2" type="video/webm" />
-          <source src="/presentation.mp4?v=2" type="video/mp4" />
+          poster="/presentation-poster.jpg?v=3" aria-label="Vidéo de présentation des Flambarts">
+          <source src="/presentation.webm?v=3" type="video/webm" />
+          <source src="/presentation.mp4?v=3" type="video/mp4" />
         </video>
         <button class="pres-sound" type="button" aria-pressed="false">Activer le son</button>
       </figure>
@@ -244,8 +248,7 @@ const galerie = (await getCollection('galerie'))
         <p class="lead" style="color:#d9e4ea">
           Un flambart, c'est une vieille chaloupe de pêche. Le mot sonne aussi comme la flamme
           et l'entrain, et ça nous va bien. On chante le répertoire des marins, ces refrains que
-          le public reprend en chœur. On joue aussi bien entre les tables que sur une vraie scène,
-          et on vient avec notre matériel.
+          le public reprend en chœur. Et on vient avec notre matériel.
         </p>
         <a class="btn btn-primary" style="margin-top:24px" href="/le-groupe/">Rencontrer le groupe →</a>
       </div>
@@ -590,9 +593,9 @@ const galerie = (await getCollection('galerie'))
 
 <style>
   /* HERO + VIDÉO */
-  .hero{position:relative;overflow:hidden;background:var(--marine-d);min-height:min(90vh,760px);display:flex;align-items:center}
+  .hero{position:relative;overflow:hidden;background:var(--marine-d);min-height:min(90vh,max(760px,50vw));display:flex;align-items:center}
   .hero-scene{position:absolute;inset:0;z-index:0}
-  .hero-video{width:100%;height:100%;object-fit:cover;object-position:75% 50%;display:block}
+  .hero-video{width:100%;height:100%;object-fit:cover;object-position:75% 75%;display:block}
   /* La vidéo est déjà sur fond papier à gauche : le voile ne sert qu'à garantir la lecture du texte */
   .hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
     background:linear-gradient(100deg,rgba(251,246,236,.96) 0%,rgba(251,246,236,.88) 30%,rgba(251,246,236,.45) 45%,rgba(251,246,236,0) 56%)}
@@ -601,6 +604,7 @@ const galerie = (await getCollection('galerie'))
   .hero-copy h1{margin:14px 0 20px}
   .amp{color:var(--terracotta);font-style:italic}
   .hero-copy .lead{margin-bottom:28px}
+  .hero-cta .btn-ghost{background:var(--creme)}
   .chip{background:var(--creme);border:1.5px solid var(--encre);border-radius:var(--r-xs);padding:6px 13px;font-size:.83rem;font-weight:700}
   .hero-cta{display:flex;gap:12px;flex-wrap:wrap}
   .hero-badge{position:absolute;z-index:2;bottom:26px;right:26px;background:var(--marine);color:#fff;border:2px solid var(--encre);border-radius:var(--r);padding:13px 20px;display:flex;align-items:center;gap:12px;box-shadow:var(--hard-sm)}
@@ -683,7 +687,7 @@ const galerie = (await getCollection('galerie'))
   @media(max-width:860px){
     .hero{min-height:auto}
     .hero-video{object-position:85% 50%}
-    .hero::after{background:linear-gradient(180deg,rgba(251,246,236,.92) 0%,rgba(251,246,236,.6) 42%,rgba(251,246,236,.25) 100%)}
+    .hero::after{background:linear-gradient(180deg,rgba(251,246,236,.92) 0%,rgba(251,246,236,.7) 42%,rgba(251,246,236,.25) 100%)}
     .hero-in{padding-top:28px;padding-bottom:190px}
     .hero-badge{bottom:16px;right:50%;transform:translateX(50%)}
   }

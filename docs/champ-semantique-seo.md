@@ -26,7 +26,7 @@ Le vocabulaire marin sert dans le texte, les descriptions et les légendes de ph
 
 Les gens cherchent souvent un groupe « qui joue Santiano ».
 
-- Au répertoire, confirmé sur le site : **Santiano**, **Nous irons à Valparaiso**, **Quinze marins**, **Le vieux**.
+- Au répertoire, confirmé sur le site : **Santiano**, **Tous les marins sont des chanteurs**, **Quinze marins**, **Le vieux**, et des reprises d'Hugues Aufray, Michel Tonnerre, Bernard Lavilliers et François Morel. « Nous irons à Valparaiso » n'est pas à leur répertoire.
 - À citer seulement si le groupe les joue (à confirmer avec les membres) : La Paimpolaise, Jean-François de Nantes, Le Grand Coureur, Les Gars de Locminé, Hissez haut, Le Port de Tacoma, Le Pont de Morlaix, Fanchon, Le Fils de Pêcheur.
 
 ## 3. L'univers marin (pour le texte, les légendes et les actualités)

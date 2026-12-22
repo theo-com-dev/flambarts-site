@@ -1,12 +1,12 @@
 ---
 // Illustrations bicolores des prestations (style affiche : trait encre + aplats).
-// Usage : <PrestaIcon name="restaurant" size={64} />
+// Usage : <PrestaIcon name="bar" size={64} />
 const { name, size = 64 } = Astro.props;
 const E = '#241A12', T = '#C24E2C', O = '#EE8A3D', M = '#123A54', C = '#FBF6EC', F = '#E1483A', I = '#1C6E7E';
 ---
 <svg class="pico" width={size} height={size} viewBox="0 0 64 64" fill="none" stroke={E} stroke-width="2.4"
   stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-  {name === 'restaurant' && (
+  {name === 'bar' && (
     <g>
       <path d="M8 26h22v24a3 3 0 0 1-3 3H11a3 3 0 0 1-3-3Z" fill={O} />
       <path d="M30 31h4a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4h-4" />
