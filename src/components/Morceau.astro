@@ -1,0 +1,79 @@
+---
+// Un morceau à écouter : bouton, titre, avancement. Sans JavaScript, le lecteur du navigateur reste affiché.
+const { titre, src } = Astro.props;
+---
+<div class="morceau">
+  <button class="lire" type="button" aria-label={`Écouter ${titre}`} hidden>
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+      <path class="i-lire" d="M7 4v16l13-8z" /><path class="i-pause" d="M6 4h4v16H6zM14 4h4v16h-4z" />
+    </svg>
+  </button>
+  <span class="titre serif">{titre}</span>
+  <input class="avance" type="range" min="0" max="1000" value="0" aria-label={`Position dans ${titre}`} hidden />
+  <span class="temps" hidden></span>
+  <audio controls preload="metadata" src={src}></audio>
+</div>
+
+<script>
+  const lignes = [...document.querySelectorAll<HTMLElement>('.morceau')];
+  const minutes = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+  lignes.forEach((ligne) => {
+    const audio = ligne.querySelector('audio')!;
+    const bouton = ligne.querySelector<HTMLButtonElement>('.lire')!;
+    const avance = ligne.querySelector<HTMLInputElement>('.avance')!;
+    const temps = ligne.querySelector<HTMLElement>('.temps')!;
+    const titre = ligne.querySelector('.titre')!.textContent;
+    audio.controls = false;
+    [bouton, avance, temps].forEach((e) => (e.hidden = false));
+
+    const afficher = () => {
+      const duree = Number.isFinite(audio.duration) ? audio.duration : 0;
+      const part = duree ? audio.currentTime / duree : 0;
+      avance.value = String(part * 1000);
+      avance.style.setProperty('--part', `${part * 100}%`);
+      avance.setAttribute('aria-valuetext', minutes(audio.currentTime));
+      temps.textContent = duree ? minutes(audio.currentTime || duree) : '';
+    };
+    const etat = () => {
+      ligne.classList.toggle('en-lecture', !audio.paused);
+      bouton.setAttribute('aria-label', `${audio.paused ? 'Écouter' : 'Mettre en pause'} ${titre}`);
+    };
+    bouton.addEventListener('click', () => {
+      if (!audio.paused) return audio.pause();
+      document.querySelectorAll('audio').forEach((a) => a !== audio && a.pause());
+      audio.play().catch(() => {});
+    });
+    avance.addEventListener('input', () => {
+      if (Number.isFinite(audio.duration)) audio.currentTime = (Number(avance.value) / 1000) * audio.duration;
+    });
+    ['play', 'pause', 'ended'].forEach((n) => audio.addEventListener(n, etat));
+    ['timeupdate', 'loadedmetadata'].forEach((n) => audio.addEventListener(n, afficher));
+    afficher();
+  });
+</script>
+
+<style>
+  .morceau{background:var(--creme);border:2px solid var(--encre);border-radius:var(--r);padding:10px 16px;box-shadow:var(--hard-sm);
+    display:grid;grid-template-columns:auto minmax(110px,auto) 1fr 4ch;gap:16px;align-items:center}
+  .lire{width:46px;height:46px;border:2px solid var(--encre);border-radius:50%;background:var(--terracotta);color:#fff;
+    display:grid;place-items:center;cursor:pointer;transition:background .15s}
+  .lire:hover{background:var(--terracotta-d)}
+  .lire:focus-visible,.avance:focus-visible{outline:3px solid var(--terracotta);outline-offset:3px}
+  .i-pause,.en-lecture .i-lire{display:none}
+  .en-lecture .i-pause{display:inline}
+  .titre{font-size:1.15rem;font-weight:600}
+  .temps{color:var(--encre-soft);font-variant-numeric:tabular-nums;text-align:right}
+  .avance{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;cursor:pointer}
+  .avance::-webkit-slider-runnable-track{height:4px;border-radius:2px;
+    background:linear-gradient(90deg,var(--terracotta) var(--part,0%),var(--sable-2) var(--part,0%))}
+  .avance::-moz-range-track{height:4px;border-radius:2px;background:var(--sable-2)}
+  .avance::-moz-range-progress{height:4px;border-radius:2px;background:var(--terracotta)}
+  .avance::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;margin-top:-6px;border-radius:50%;background:var(--terracotta);border:2px solid var(--encre)}
+  .avance::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--terracotta);border:2px solid var(--encre)}
+  [hidden]{display:none}
+  .morceau audio[controls]{grid-column:3 / -1;width:100%;height:40px}
+  @media(max-width:640px){
+    .morceau{grid-template-columns:auto 1fr 4ch;gap:0 14px}
+    .lire{grid-row:1 / 3}.avance{grid-column:2 / -1;grid-row:2}.temps{grid-column:3;grid-row:1}
+  }
+</style>

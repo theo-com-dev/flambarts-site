@@ -4,6 +4,8 @@ import Decor from '../components/Decor.astro';
 import Icon from '../components/Icon.astro';
 import PrestaIcon from '../components/PrestaIcon.astro';
 import { getCollection } from 'astro:content';
+import { photosGalerie } from '../lib/vignettes';
+import Morceau from '../components/Morceau.astro';
 
 
 // Version de la vidéo du hero : à augmenter à chaque nouvelle vidéo pour que les navigateurs
@@ -59,9 +61,7 @@ const faqSchema = {
   })),
 };
 // Galerie — éditable depuis /admin (collection « galerie »).
-const galerie = (await getCollection('galerie'))
-  .sort((a, b) => a.id.localeCompare(b.id))
-  .map((e) => ({ src: e.data.image, alt: e.data.legende || 'Les Flambarts en concert' }));
+const galerie = await photosGalerie();
 ---
 <Base active="accueil">
 
@@ -141,10 +141,7 @@ const galerie = (await getCollection('galerie'))
       {extraits.length > 0 && (
         <div class="musique-tracks">
           {extraits.map((e) => (
-            <div class="track">
-              <div class="track-t serif">{e.titre}</div>
-              <audio controls preload="none" src={e.src}></audio>
-            </div>
+            <Morceau titre={e.titre} src={e.src} />
           ))}
         </div>
       )}
@@ -164,8 +161,8 @@ const galerie = (await getCollection('galerie'))
     </div>
     <div class="gal-carousel" role="region" aria-label="Photos des Flambarts">
       {galerie.map((p, i) => (
-        <button class="gal-thumb" data-full={p.src} type="button" aria-label={`Agrandir la photo ${i + 1} sur ${galerie.length}`}>
-          <img src={p.src} alt={p.alt} loading="lazy" width="600" height="600" />
+        <button class="gal-thumb" data-full={p.image} type="button" aria-label={`Agrandir la photo ${i + 1} sur ${galerie.length}`}>
+          <img src={p.vignette} alt={p.alt} loading="lazy" width="640" height="640" />
         </button>
       ))}
     </div>
@@ -300,7 +297,7 @@ const galerie = (await getCollection('galerie'))
       <h2 class="h-lg" style="color:#fff;max-width:16ch;margin:0 auto 14px">
         Envie de nous découvrir&nbsp;?
       </h2>
-      <p style="color:#ffe3d4;max-width:50ch;margin:0 auto 26px">
+      <p style="color:#fff;max-width:50ch;margin:0 auto 26px">
         Écoutez nos refrains, venez nous voir jouer près de chez vous, et suivez la vie du groupe.
       </p>
       <div class="cta-actions">
@@ -602,7 +599,7 @@ const galerie = (await getCollection('galerie'))
   .hero-in{position:relative;z-index:2;width:100%;padding-top:40px;padding-bottom:84px}
   .hero-copy{max-width:660px}
   .hero-copy h1{margin:14px 0 20px}
-  .amp{color:var(--terracotta);font-style:italic}
+  .amp{color:var(--terracotta-txt);font-style:italic}
   .hero-copy .lead{margin-bottom:28px}
   .hero-cta .btn-ghost{background:var(--creme)}
   .chip{background:var(--creme);border:1.5px solid var(--encre);border-radius:var(--r-xs);padding:6px 13px;font-size:.83rem;font-weight:700}
@@ -687,7 +684,7 @@ const galerie = (await getCollection('galerie'))
   @media(max-width:860px){
     .hero{min-height:auto}
     .hero-video{object-position:85% 50%}
-    .hero::after{background:linear-gradient(180deg,rgba(251,246,236,.92) 0%,rgba(251,246,236,.7) 42%,rgba(251,246,236,.25) 100%)}
+    .hero::after{background:linear-gradient(180deg,rgba(251,246,236,.94) 0%,rgba(251,246,236,.88) 58%,rgba(251,246,236,.2) 88%)}
     .hero-in{padding-top:28px;padding-bottom:190px}
     .hero-badge{bottom:16px;right:50%;transform:translateX(50%)}
   }
@@ -698,13 +695,8 @@ const galerie = (await getCollection('galerie'))
   .musique-head h2{margin:10px 0 8px}
   .musique-head p{color:var(--encre-soft)}
   .musique-tracks{display:grid;gap:12px}
-  .track{background:var(--creme);border:2px solid var(--encre);border-radius:var(--r);padding:12px 16px;
-    display:grid;grid-template-columns:minmax(110px,auto) 1fr;gap:14px;align-items:center;box-shadow:var(--hard-sm)}
-  .track-t{font-size:1.15rem;font-weight:600}
-  .track audio{width:100%;height:40px}
   @media(max-width:840px){
     .musique-in{grid-template-columns:1fr;gap:20px}
-    .track{grid-template-columns:1fr;gap:8px}
   }
 
   /* CONCEPT */
@@ -719,7 +711,7 @@ const galerie = (await getCollection('galerie'))
 
   /* AGENDA — lignes éditoriales à filets */
   .agenda-vide{border-top:2px solid var(--encre);padding:26px 0 6px;font-size:1.08rem;color:var(--encre-soft)}
-  .agenda-vide a{color:var(--terracotta);font-weight:700;text-decoration:underline}
+  .agenda-vide a{color:var(--terracotta-txt);font-weight:700;text-decoration:underline}
   .head-row{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;margin-bottom:30px;flex-wrap:wrap}
   .date-list{list-style:none;border-top:2px solid var(--encre)}
   .date-row{display:flex;gap:22px;align-items:center;padding:20px 4px;border-bottom:1px solid var(--line-soft)}
@@ -757,11 +749,11 @@ const galerie = (await getCollection('galerie'))
   .faq-sec{background:var(--creme-2);border-top:2px solid var(--encre)}
   .faq-in{display:grid;grid-template-columns:.7fr 1.3fr;gap:40px;align-items:start}
   .faq-head p{color:var(--encre-soft);margin-top:10px}
-  .faq-head a,.faq-item a{color:var(--terracotta);font-weight:700;text-decoration:underline}
+  .faq-head a,.faq-item a{color:var(--terracotta-txt);font-weight:700;text-decoration:underline}
   .faq-item{background:var(--creme);border:2px solid var(--encre);border-radius:var(--r);margin-bottom:10px;padding:0 18px}
   .faq-item summary{cursor:pointer;font-weight:700;font-size:1.05rem;padding:14px 0;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
   .faq-item summary::-webkit-details-marker{display:none}
-  .faq-item summary::after{content:"+";color:var(--terracotta);font-size:1.4rem;font-weight:400;flex:0 0 auto}
+  .faq-item summary::after{content:"+";color:var(--terracotta-txt);font-size:1.4rem;font-weight:400;flex:0 0 auto}
   .faq-item[open] summary::after{content:"−"}
   .faq-item summary:focus-visible{outline:3px solid var(--terracotta);outline-offset:2px}
   .faq-item p{color:var(--encre-soft);padding:0 0 16px;margin:0;line-height:1.6}
@@ -770,10 +762,10 @@ const galerie = (await getCollection('galerie'))
   /* CTA FINAL */
   .cta-final{background:var(--terracotta);border-top:3px solid var(--encre);padding:clamp(56px,8vw,96px) 0}
   .cta-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-  .cta-btn{background:var(--creme);color:var(--terracotta);border-color:var(--encre);font-size:1.05rem;padding:16px 32px}
+  .cta-btn{background:var(--creme);color:var(--terracotta-txt);border-color:var(--encre);font-size:1.05rem;padding:16px 32px}
   .cta-btn:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--encre)}
   .cta-ghost{background:transparent;color:#fff;border-color:#fff;font-size:1.05rem;padding:16px 32px}
-  .cta-ghost:hover{background:#fff;color:var(--terracotta)}
+  .cta-ghost:hover{background:#fff;color:var(--terracotta-txt)}
 
 /* ===== Casser les blocs de couleur ===== */
 /* Section « D'où vient » : vraie photo de concert en bichromie au lieu d'un aplat bleu, bords en vague */

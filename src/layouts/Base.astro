@@ -106,7 +106,7 @@ const breadcrumbSchema = showCrumb && {
         <img class="mark" src="/logo-bateau.svg" alt="Logo Les Flambarts" width="54" height="40" />
         <span>Les Flambarts</span>
       </a>
-      <button class="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false">
+      <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="navlinks">
         <span></span><span></span><span></span>
       </button>
       <nav class="nav-links" id="navlinks">
@@ -190,8 +190,17 @@ const breadcrumbSchema = showCrumb && {
       toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
     links?.querySelectorAll('a').forEach((a) =>
-      a.addEventListener('click', () => links.classList.remove('open'))
+      a.addEventListener('click', () => {
+        links.classList.remove('open');
+        toggle?.setAttribute('aria-expanded', 'false');
+      })
     );
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape' || !links?.classList.contains('open')) return;
+      links.classList.remove('open');
+      toggle?.setAttribute('aria-expanded', 'false');
+      (toggle as HTMLElement | null)?.focus();
+    });
   </script>
 </body>
 </html>

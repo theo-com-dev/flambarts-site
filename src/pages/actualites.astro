@@ -70,13 +70,9 @@ const extrait = (t: string) => {
       {actus.length > 0 ? (
         <div class="grid grid-3">
           {actus.map((a) => (
-            <article class="actu">
-              {a.data.image ? (
-                <img class="actu-img" src={a.data.image} alt={a.data.titre} loading="lazy" />
-              ) : (
-                <div class="ph actu-ph">{a.data.tag && <span class="actu-tag">{a.data.tag}</span>}</div>
-              )}
-              <div class="actu-date">{dateLongue(a.data.date)}{a.data.tag && a.data.image ? ` · ${a.data.tag}` : ''}</div>
+            <article class:list={['actu', { 'actu-texte': !a.data.image }]}>
+              {a.data.image && <img class="actu-img" src={a.data.image} alt={a.data.titre} loading="lazy" />}
+              <div class="actu-date">{dateLongue(a.data.date)}{a.data.tag ? ` · ${a.data.tag}` : ''}</div>
               <h3 class="serif" style="font-size:1.3rem;margin:4px 0 8px">{a.data.titre}</h3>
               <p style="color:var(--encre-soft)">{extrait(a.body)}</p>
             </article>
@@ -114,8 +110,7 @@ const extrait = (t: string) => {
   .date-info{display:inline-block;margin-top:8px;font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--iode);border:1.5px solid var(--iode);padding:4px 10px;border-radius:var(--r-xs)}
   .actu{transition:transform .16s ease,box-shadow .16s ease}
   .actu-img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:var(--r);border:2px solid var(--encre);display:block}
-  .actu-ph{aspect-ratio:16/10;align-items:flex-start;justify-content:flex-start;padding:14px}
-  .actu-tag{background:var(--terracotta);color:#fff;font-size:.68rem;font-weight:800;letter-spacing:.06em;padding:5px 11px;border-radius:var(--r-xs)}
-  .actu-date{color:var(--terracotta);font-weight:800;font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;margin-top:14px}
+  .actu-texte{border-top:2px solid var(--encre)}
+  .actu-date{color:var(--terracotta-txt);font-weight:800;font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;margin-top:14px}
   .note-band{text-align:center;margin-top:30px;color:var(--encre-soft);font-size:.92rem;font-style:italic;max-width:70ch;margin-left:auto;margin-right:auto}
 </style>

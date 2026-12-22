@@ -2,15 +2,21 @@
 import Base from '../layouts/Base.astro';
 import Decor from '../components/Decor.astro';
 import Icon from '../components/Icon.astro';
-import PrestaIcon from '../components/PrestaIcon.astro';
+import { Image } from 'astro:assets';
+import bar from '../assets/photos/bar.jpg';
+import salle from '../assets/photos/salle-public.jpg';
+import rue from '../assets/photos/fete-de-rue.jpg';
+import theatre from '../assets/photos/theatre.jpg';
+import ete from '../assets/photos/groupe-ete.jpg';
+import voixMarines from '../assets/photos/concert-voix-marines.jpg';
 
 const prestations = [
-  { id: 'bars', ico: 'bar', type: 'bar', titre: 'Bars', txt: "On s'installe chez vous et on chante, avec des refrains que vos clients reprennent. Ils restent, et ils reviennent." },
-  { id: 'evenements-entreprise', ico: 'entreprise', type: 'entreprise', titre: "Événements d'entreprise", txt: "Séminaires, inaugurations, soirées clients. Un moment qui change des discours et fait chanter les équipes." },
-  { id: 'fetes-locales', ico: 'fete', type: 'fete', titre: 'Fêtes locales & maritimes', txt: "Fêtes de la musique, courses à la voile, 14 juillet. Sur scène, avec le répertoire qui fait lever la foule." },
-  { id: 'caritatif', ico: 'caritatif', type: 'caritatif', titre: 'Œuvres caritatives', txt: "Téléthon, associations, soirées solidaires. On répond présents pour les belles causes, avec la même énergie." },
-  { id: 'fetes-privees', ico: 'prive', type: 'prive', titre: 'Fêtes privées', txt: "Anniversaires, départs en retraite, retrouvailles entre amis. L'ambiance qui met tout le monde d'accord." },
-  { id: 'rassemblements-maritimes', ico: 'maritime', type: 'fete', titre: 'Rassemblements maritimes', txt: "Fêtes du port, festivals de chants de marins, quais animés. C'est notre terrain de jeu, au plus près de l'eau." },
+  { id: 'bars', photo: bar, alt: "Cinq des Flambarts jouent dans une petite salle", type: 'bar', titre: 'Bars', txt: "On s'installe chez vous et on chante, avec des refrains que vos clients reprennent. Ils restent, et ils reviennent." },
+  { id: 'evenements-entreprise', photo: salle, alt: "Le public dans une grande salle, vu depuis la scène", type: 'entreprise', titre: "Événements d'entreprise", txt: "Séminaires, inaugurations, soirées clients. Un moment qui change des discours et fait chanter les équipes." },
+  { id: 'fetes-locales', photo: rue, alt: "Un concert des Flambarts sur une place de village", type: 'fete', titre: 'Fêtes locales & maritimes', txt: "Fêtes de la musique, courses à la voile, 14 juillet. Sur scène, avec le répertoire qui fait lever la foule." },
+  { id: 'caritatif', photo: theatre, alt: "Les Flambarts sur la scène d'un théâtre", type: 'caritatif', titre: 'Œuvres caritatives', txt: "Téléthon, associations, soirées solidaires. On répond présents pour les belles causes, avec la même énergie." },
+  { id: 'fetes-privees', photo: ete, alt: "Cinq des Flambarts devant une maison, l'été", type: 'prive', titre: 'Fêtes privées', txt: "Anniversaires, départs en retraite, retrouvailles entre amis. L'ambiance qui met tout le monde d'accord." },
+  { id: 'rassemblements-maritimes', photo: voixMarines, alt: "Les Flambarts au festival Voix Marines", type: 'fete', titre: 'Rassemblements maritimes', txt: "Fêtes du port, festivals de chants de marins, quais animés. C'est notre terrain de jeu, au plus près de l'eau." },
 ];
 const inclus = [
   ['note', 'Deux parties de 45 minutes', 'Avec un entracte de 30 minutes au milieu. On adapte selon votre soirée.'],
@@ -37,8 +43,8 @@ const inclus = [
       <div class="grid grid-3">
         {prestations.map((p) => (
           <a class="card presta" id={p.id} href={`/contact/?type=${p.type}`}>
-            <div class="presta-ico"><PrestaIcon name={p.ico} size={66} /></div>
-            <h3 class="serif">{p.titre}</h3>
+            <Image class="presta-photo" src={p.photo} alt={p.alt} widths={[400, 800]} sizes="(max-width: 840px) 100vw, 370px" loading="lazy" />
+            <h2 class="serif">{p.titre}</h2>
             <p>{p.txt}</p>
             <span class="presta-go">Demander une date <span aria-hidden="true">→</span></span>
           </a>
@@ -92,7 +98,7 @@ const inclus = [
   <section class="cta-final">
     <div class="wrap center">
       <h2 class="h-lg" style="color:#fff;max-width:20ch;margin:0 auto 14px">Une question sur le groupe&nbsp;?</h2>
-      <p style="color:#ffe3d4;max-width:52ch;margin:0 auto 26px">
+      <p style="color:#fff;max-width:52ch;margin:0 auto 26px">
         Envie d'en savoir plus, ou de nous voir jouer près de chez vous&nbsp;? Écrivez-nous, on répond avec plaisir.
       </p>
       <a class="btn cta-btn" href="/contact/">Nous contacter</a>
@@ -110,18 +116,16 @@ const inclus = [
   .presta:hover,.presta:focus-visible{transform:translate(-3px,-3px);box-shadow:var(--hard)}
   .presta:focus-visible{outline:3px solid var(--terracotta);outline-offset:3px}
   .presta:target{box-shadow:var(--hard);border-color:var(--terracotta)}
-  .presta h3{font-size:1.3rem;margin-bottom:10px}
+  .presta h2{font-size:1.3rem;margin-bottom:10px}
   .presta p{color:var(--encre-soft);flex:1 1 auto}
-  .presta-ico{width:84px;height:84px;border-radius:50%;background:var(--sable);
-    border:2px solid var(--encre);box-shadow:var(--hard-sm);display:flex;align-items:center;justify-content:center;
-    margin-bottom:20px;transition:transform .25s ease}
-  .presta:hover .presta-ico{transform:rotate(-8deg) scale(1.05)}
-  .presta-go{margin-top:18px;font-weight:800;font-size:.92rem;color:var(--terracotta);display:inline-flex;gap:6px;align-items:center}
+  .presta{overflow:hidden}
+  .presta-photo{width:calc(100% + 56px);max-width:none;margin:-28px -28px 20px;height:auto;aspect-ratio:16/10;object-fit:cover;border-bottom:2px solid var(--encre)}
+  .presta-go{margin-top:18px;font-weight:800;font-size:.92rem;color:var(--terracotta-txt);display:inline-flex;gap:6px;align-items:center}
   .presta-go span{transition:transform .16s ease}
   .presta:hover .presta-go span{transform:translateX(4px)}
   .practique{background:var(--creme-2)}
   .prat{display:flex;gap:16px;background:var(--creme);border:2px solid var(--encre);border-radius:var(--r);padding:24px}
-  .prat-ico{flex:0 0 auto;color:var(--terracotta)}
+  .prat-ico{flex:0 0 auto;color:var(--terracotta-txt)}
   .prat-t{font-size:1.18rem}
   .note-band{text-align:center;margin-top:30px;color:var(--encre-soft);font-size:.92rem;font-style:italic;max-width:70ch;margin-left:auto;margin-right:auto}
   .fiche-sec{padding-top:0}
@@ -134,6 +138,6 @@ const inclus = [
   .fiche-btn{display:inline-flex;align-items:center;gap:10px;font-size:1rem;white-space:nowrap}
   @media(max-width:640px){.fiche-band{flex-direction:column;align-items:flex-start}}
   .cta-final{background:var(--terracotta);border-top:3px solid var(--encre);padding:clamp(56px,8vw,96px) 0}
-  .cta-btn{background:var(--creme);color:var(--terracotta);border-color:var(--encre);font-size:1.05rem;padding:16px 32px}
+  .cta-btn{background:var(--creme);color:var(--terracotta-txt);border-color:var(--encre);font-size:1.05rem;padding:16px 32px}
   .cta-btn:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--encre)}
 </style>
