@@ -10,7 +10,7 @@ import Morceau from '../components/Morceau.astro';
 
 // Version de la vidéo du hero : à augmenter à chaque nouvelle vidéo pour que les navigateurs
 // ne gardent pas l'ancienne en mémoire.
-const heroV = '14';
+const heroV = '15';
 
 // Morceaux à écouter — éditables depuis /admin (collection « musique »).
 const extraits = (await getCollection('musique'))
@@ -683,7 +683,7 @@ const galerie = await photosGalerie();
 
   @media(max-width:860px){
     .hero{min-height:auto}
-    .hero-video{object-position:85% 50%}
+    .hero-video{object-position:50% 50%}
     .hero::after{background:linear-gradient(180deg,rgba(251,246,236,.94) 0%,rgba(251,246,236,.88) 58%,rgba(251,246,236,.2) 88%)}
     .hero-in{padding-top:28px;padding-bottom:190px}
     .hero-badge{bottom:16px;right:50%;transform:translateX(50%)}
