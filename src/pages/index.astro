@@ -128,7 +128,16 @@ const galerie = await photosGalerie();
           <source src="/presentation.webm?v=4" type="video/webm" />
           <source src="/presentation.mp4?v=4" type="video/mp4" />
         </video>
-        <button class="pres-sound" type="button" aria-pressed="false">Activer le son</button>
+        <div class="pres-btns">
+          <button class="pres-btn pres-play" type="button" aria-label="Lire la vidéo" title="Lire">
+            <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" /></svg>
+            <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5h4.2v15H6zM13.8 4.5H18v15h-4.2z" /></svg>
+          </button>
+          <button class="pres-btn pres-sound" type="button" aria-label="Activer le son" title="Activer le son">
+            <svg class="i-muted" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5.5 4.5v-15L7 9z" /><path class="trait" d="M16 9.5l5 5M21 9.5l-5 5" /></svg>
+            <svg class="i-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5.5 4.5v-15L7 9z" /><path class="trait" d="M16 9a4.2 4.2 0 0 1 0 6M18.6 6.4a8 8 0 0 1 0 11.2" /></svg>
+          </button>
+        </div>
       </figure>
     </div>
   </section>
@@ -369,38 +378,44 @@ const galerie = await photosGalerie();
   });
 
   // Vidéo de présentation : se lance sans le son quand elle arrive à l'écran, s'arrête quand on la quitte.
-  // Le bouton remet la vidéo au début avec le son.
+  // Elle ne démarre jamais avec le son. Deux boutons en haut à gauche : lecture/pause et son.
   const pres = document.querySelector('video.pres-player');
-  const presBtn = document.querySelector('.pres-sound');
-  if (pres && presBtn) {
+  const presPlay = document.querySelector('.pres-play');
+  const presSound = document.querySelector('.pres-sound');
+  if (pres && presPlay && presSound) {
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
     // Fenêtre redimensionnée ou tablette tournée : recharge la version paysage ou verticale.
     matchMedia('(min-width: 841px)').addEventListener('change', () => {
       const enLecture = !pres.paused;
       pres.load();
-      if (enLecture) { const p = pres.play(); if (p) p.catch(() => {}); }
+      if (enLecture) lire();
     });
-    if (reduced) {
-      pres.controls = true;
-      presBtn.hidden = true;
-    } else {
-      new IntersectionObserver((entries) => {
-        entries.forEach((en) => {
-          if (en.isIntersecting) { const p = pres.play(); if (p) p.catch(() => {}); }
-          else pres.pause();
-        });
-      }, { threshold: 0.4 }).observe(pres);
-      const toggle = () => {
-        const on = pres.muted;
-        if (on) pres.currentTime = 0;
-        pres.muted = !on;
-        const p = pres.play(); if (p) p.catch(() => {});
-        presBtn.textContent = on ? 'Couper le son' : 'Activer le son';
-        presBtn.setAttribute('aria-pressed', String(on));
-      };
-      presBtn.addEventListener('click', toggle);
-      pres.addEventListener('click', toggle);
-    }
+    const lire = () => { const p = pres.play(); if (p) p.catch(() => {}); };
+    const nommer = (btn, texte) => { btn.setAttribute('aria-label', texte); btn.title = texte; };
+    const majBoutons = () => {
+      presPlay.classList.toggle('actif', !pres.paused);
+      nommer(presPlay, pres.paused ? 'Lire la vidéo' : 'Mettre en pause');
+      presSound.classList.toggle('actif', !pres.muted);
+      nommer(presSound, pres.muted ? 'Activer le son' : 'Couper le son');
+    };
+    ['play', 'pause', 'volumechange', 'emptied'].forEach((e) => pres.addEventListener(e, majBoutons));
+
+    // Une pause demandée par le visiteur est respectée quand il revient sur la vidéo.
+    let arretVoulu = reduced;
+    new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (!en.isIntersecting) { pres.pause(); pres.muted = true; }
+        else if (!arretVoulu) lire();
+      });
+    }, { threshold: 0.4 }).observe(pres);
+    const lecturePause = () => {
+      arretVoulu = !pres.paused;
+      if (arretVoulu) pres.pause(); else lire();
+    };
+    presPlay.addEventListener('click', lecturePause);
+    pres.addEventListener('click', lecturePause);
+    presSound.addEventListener('click', () => { pres.muted = !pres.muted; });
+    majBoutons();
   }
 
   // Galerie : flèches et glisser à la souris (la molette verticale ne fait pas défiler une liste horizontale).
@@ -630,13 +645,19 @@ const galerie = await photosGalerie();
     border:2px solid var(--encre);border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--hard);
     background:var(--creme-2) url('/presentation-paysage-poster.jpg?v=4') center/cover}
   .pres-player{width:100%;height:100%;object-fit:cover;display:block;cursor:pointer}
-  .pres-sound{position:absolute;left:12px;bottom:12px;font:inherit;font-weight:800;font-size:.85rem;cursor:pointer;
-    background:var(--encre);color:var(--creme);border:0;border-radius:var(--r);padding:9px 14px}
-  .pres-sound:hover{background:var(--terracotta)}
-  .pres-sound:focus-visible{outline:3px solid var(--terracotta);outline-offset:2px}
+  .pres-btns{position:absolute;left:12px;top:12px;display:flex;gap:6px}
+  .pres-btn{width:40px;height:40px;padding:0;display:grid;place-items:center;cursor:pointer;
+    background:var(--encre);color:var(--creme);border:0;border-radius:var(--r)}
+  .pres-btn svg{width:20px;height:20px;fill:currentColor}
+  .pres-btn .trait{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+  .pres-btn .i-pause,.pres-btn .i-on,.pres-btn.actif .i-play,.pres-btn.actif .i-muted{display:none}
+  .pres-btn.actif .i-pause,.pres-btn.actif .i-on{display:block}
+  .pres-btn:hover{background:var(--terracotta)}
+  .pres-btn:focus-visible{outline:3px solid var(--terracotta);outline-offset:2px}
   @media(max-width:840px){
     .pres-grid{grid-template-columns:1fr;gap:28px}
     .pres-video{width:min(78vw,330px);aspect-ratio:9/16;background-image:url('/presentation-poster.jpg?v=4')}
+    .pres-btns{left:7px;top:7px}
   }
 
   /* GALERIE — carrousel horizontal */
