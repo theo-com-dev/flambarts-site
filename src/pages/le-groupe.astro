@@ -4,13 +4,13 @@ import Decor from '../components/Decor.astro';
 import Icon from '../components/Icon.astro';
 
 const musiciens = [
-  { nom: 'Pascal', role: 'Guitare acoustique', img: '/img/portraits/pascal.jpg' },
-  { nom: 'Robert', role: 'Basse & guitares', img: '/img/portraits/robert.jpg' },
-  { nom: 'Michel', role: 'Accordéon diatonique', img: '/img/portraits/michel.jpg' },
-  { nom: 'Louis', role: 'Accordéon chromatique', img: '/img/portraits/louis.jpg' },
-  { nom: 'Loïc', role: 'Cajon & percussions', img: '/img/portraits/loic.jpg' },
-  { nom: 'Dominique', role: 'Chant', img: '/img/portraits/dominique.jpg' },
-  { nom: 'Émilie', role: 'Chant', img: '/img/portraits/emilie.jpg' },
+  { nom: 'Pascal', role: 'Guitare acoustique', img: '/img/portraits/pascal.jpg', cadrage: 'transform:scale(1.12);transform-origin:50% 60%' },
+  { nom: 'Robert', role: 'Basse & guitares', img: '/img/portraits/robert.jpg', cadrage: 'transform:scale(1.14);transform-origin:60% 50%' },
+  { nom: 'Michel', role: 'Accordéon diatonique', img: '/img/portraits/michel.jpg', cadrage: 'transform:rotate(12deg) scale(1.55);transform-origin:45% 30%' },
+  { nom: 'Louis', role: 'Accordéon chromatique', img: '/img/portraits/louis.jpg', cadrage: 'transform:scale(1.1);transform-origin:50% 40%' },
+  { nom: 'Loïc', role: 'Cajon & percussions', img: '/img/portraits/loic.jpg', cadrage: 'transform:scale(1.1);transform-origin:50% 40%' },
+  { nom: 'Dominique', role: 'Chant', img: '/img/portraits/dominique.jpg', cadrage: 'transform:scale(1.45);transform-origin:42% 14%' },
+  { nom: 'Émilie', role: 'Chant', img: '/img/portraits/emilie.jpg', cadrage: 'transform:rotate(7deg) scale(1.3);transform-origin:50% 45%' },
 ];
 ---
 <Base active="groupe" title="Le groupe de chants marins d'Herbignac" breadcrumb="Le groupe" description="Les Flambarts : sept musiciens d'Herbignac et de la presqu'île guérandaise, réunis autour des chants de marins traditionnels.">
@@ -29,11 +29,11 @@ const musiciens = [
 
   <section class="pad-sm">
     <div class="wrap">
-      <div class="grid grid-3">
+      <div class="portraits">
         {musiciens.map((m) => (
-          <div class="card musicien">
-            <img class="musicien-ph" src={m.img} alt={`${m.nom}, ${m.role}`} width="150" height="150" loading="lazy" />
-            <h3 class="serif" style="font-size:1.35rem;margin-top:16px">{m.nom}</h3>
+          <div class="portrait">
+            <div class="cadre"><img src={m.img} alt={`${m.nom}, ${m.role}`} width="600" height="600" loading="lazy" style={m.cadrage} /></div>
+            <h2 class="serif">{m.nom}</h2>
             <div class="musicien-role">{m.role}</div>
           </div>
         ))}
@@ -74,7 +74,13 @@ const musiciens = [
   .page-hero{background:var(--creme);border-bottom:2px solid var(--encre);padding:clamp(48px,7vw,88px) 0}
   .page-hero .kicker{margin-bottom:16px}
   .page-hero h1{margin-bottom:18px}
-  .musicien{text-align:center}
+  .portraits{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:34px 20px}
+  .cadre{aspect-ratio:1;overflow:hidden;border:2px solid var(--encre);border-radius:var(--r);background:var(--placeholder)}
+  .cadre img{width:100%;height:100%;object-fit:cover}
+  .portrait h2{font-size:1.45rem;margin-top:14px}
+  .portraits .join{aspect-ratio:1;padding:16px;align-items:center}
+  .portraits .join h3{font-size:1.15rem !important}
+  @media(max-width:840px){.portraits{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px}.portraits .join{padding:8px}.portraits .join .btn{padding:10px 14px;font-size:.88rem}.portraits .musicien-role{font-size:.8rem}.portraits .join p{display:none}.portraits .join h3{margin-bottom:14px}}
   .musicien-ph{width:150px;height:150px;border-radius:50%;object-fit:cover;margin:0 auto;background:var(--placeholder);border:2px solid var(--encre);display:block}
   .musicien-role{color:var(--terracotta-txt);font-weight:700;font-size:.9rem;text-transform:uppercase;letter-spacing:.05em;margin-top:6px}
   .join{display:flex;flex-direction:column;justify-content:center;text-align:center;background:var(--marine);color:#fff}
