@@ -121,9 +121,12 @@ const galerie = await photosGalerie();
       </div>
       <figure class="pres-video">
         <video class="pres-player" muted loop playsinline webkit-playsinline preload="none"
-          poster="/presentation-poster.jpg?v=3" aria-label="Vidéo de présentation des Flambarts">
-          <source src="/presentation.webm?v=3" type="video/webm" />
-          <source src="/presentation.mp4?v=3" type="video/mp4" />
+          aria-label="Vidéo de présentation des Flambarts">
+          <!-- Paysage sur ordinateur, verticale sur téléphone. L'image d'attente est le fond de .pres-video (CSS). -->
+          <source src="/presentation-paysage.webm?v=4" type="video/webm" media="(min-width: 841px)" />
+          <source src="/presentation-paysage.mp4?v=4" type="video/mp4" media="(min-width: 841px)" />
+          <source src="/presentation.webm?v=4" type="video/webm" />
+          <source src="/presentation.mp4?v=4" type="video/mp4" />
         </video>
         <button class="pres-sound" type="button" aria-pressed="false">Activer le son</button>
       </figure>
@@ -371,6 +374,12 @@ const galerie = await photosGalerie();
   const presBtn = document.querySelector('.pres-sound');
   if (pres && presBtn) {
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // Fenêtre redimensionnée ou tablette tournée : recharge la version paysage ou verticale.
+    matchMedia('(min-width: 841px)').addEventListener('change', () => {
+      const enLecture = !pres.paused;
+      pres.load();
+      if (enLecture) { const p = pres.play(); if (p) p.catch(() => {}); }
+    });
     if (reduced) {
       pres.controls = true;
       presBtn.hidden = true;
@@ -610,15 +619,16 @@ const galerie = await photosGalerie();
 
   /* VIDÉO DE PRÉSENTATION */
   .presentation{background:var(--creme)}
-  .pres-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:56px;align-items:center}
+  .pres-grid{display:grid;grid-template-columns:1.7fr 1fr;gap:48px;align-items:center}
   .pres-copy h2{margin:14px 0 14px}
   .pres-list{list-style:none;margin:22px 0 28px;display:grid;gap:12px}
   .pres-list li{display:flex;align-items:center;gap:14px;font-weight:700;font-size:1.08rem}
   .pres-list span{width:34px;height:34px;flex:0 0 auto;border-radius:50%;background:var(--terracotta);color:#fff;
     display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-weight:900}
   /* vidéo à gauche, texte à droite (vidéo au-dessus du texte sur téléphone) */
-  .pres-video{order:-1;position:relative;justify-self:center;width:min(100%,330px);aspect-ratio:9/16;margin:0;
-    border:2px solid var(--encre);border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--hard);background:var(--creme-2)}
+  .pres-video{order:-1;position:relative;justify-self:center;width:100%;aspect-ratio:16/9;margin:0;
+    border:2px solid var(--encre);border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--hard);
+    background:var(--creme-2) url('/presentation-paysage-poster.jpg?v=4') center/cover}
   .pres-player{width:100%;height:100%;object-fit:cover;display:block;cursor:pointer}
   .pres-sound{position:absolute;left:12px;bottom:12px;font:inherit;font-weight:800;font-size:.85rem;cursor:pointer;
     background:var(--encre);color:var(--creme);border:0;border-radius:var(--r);padding:9px 14px}
@@ -626,7 +636,7 @@ const galerie = await photosGalerie();
   .pres-sound:focus-visible{outline:3px solid var(--terracotta);outline-offset:2px}
   @media(max-width:840px){
     .pres-grid{grid-template-columns:1fr;gap:28px}
-    .pres-video{width:min(78vw,330px)}
+    .pres-video{width:min(78vw,330px);aspect-ratio:9/16;background-image:url('/presentation-poster.jpg?v=4')}
   }
 
   /* GALERIE — carrousel horizontal */
